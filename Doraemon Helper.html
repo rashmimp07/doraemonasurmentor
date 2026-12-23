@@ -1,0 +1,4306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Doraemon Helper — How May I Help You, Nobita?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   Doraemon 4D Pocket Helper — Bright Sky Anime Theme
+   ============================================================ */
+
+:root {
+  --sky-top: #5ec5ff;
+  --sky-mid: #9be0ff;
+  --sky-bottom: #e8f8ff;
+  --dora-blue: #0096e6;
+  --dora-blue-dark: #0072b8;
+  --dora-blue-soft: #d9f2ff;
+  --dora-red: #e63946;
+  --dora-red-dark: #c52834;
+  --bell-gold: #ffd43b;
+  --bell-gold-dark: #f0a500;
+  --ink: #1e2d45;
+  --ink-soft: #4c607d;
+  --ink-muted: #6f84a0;
+  --card: #ffffff;
+  --cream: #fffdf5;
+  --mint: #12b886;
+  --mint-soft: #e6fcf5;
+  --lavender: #7950f2;
+  --lavender-soft: #f3f0ff;
+  --peach-soft: #fff4e6;
+  --rose-soft: #fff0f1;
+  --border: #d5e6f5;
+  --outline: #22324d;
+  --shadow-lg: 0 18px 42px rgba(10, 74, 128, 0.14);
+  --shadow-md: 0 10px 26px rgba(10, 74, 128, 0.10);
+  --shadow-sm: 0 4px 12px rgba(10, 74, 128, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --font-display: 'Fredoka', 'Nunito', 'Rounded Mplus 1c', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 82%, #f4fbff 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ---------------- Sky Background ---------------- */
+.sky-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sun-glow {
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 241, 168, 0.85) 0%, rgba(255, 232, 128, 0.35) 45%, transparent 72%);
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 114, 184, 0.08);
+  animation: drift linear infinite;
+}
+
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 170px;
+  height: 52px;
+  top: 9%;
+  left: 6%;
+  animation-duration: 58s;
+}
+.cloud-1::before { width: 72px; height: 72px; top: -36px; left: 26px; }
+.cloud-1::after { width: 54px; height: 54px; top: -24px; right: 26px; }
+
+.cloud-2 {
+  width: 210px;
+  height: 58px;
+  top: 22%;
+  right: 8%;
+  opacity: 0.82;
+  animation-duration: 72s;
+  animation-direction: reverse;
+}
+.cloud-2::before { width: 84px; height: 84px; top: -42px; left: 40px; }
+.cloud-2::after { width: 62px; height: 62px; top: -28px; right: 32px; }
+
+.cloud-3 {
+  width: 136px;
+  height: 42px;
+  top: 56%;
+  left: -20px;
+  opacity: 0.7;
+  animation-duration: 64s;
+}
+.cloud-3::before { width: 56px; height: 56px; top: -28px; left: 22px; }
+.cloud-3::after { width: 42px; height: 42px; top: -18px; right: 18px; }
+
+.cloud-4 {
+  width: 185px;
+  height: 50px;
+  bottom: 12%;
+  right: 3%;
+  opacity: 0.72;
+  animation-duration: 80s;
+  animation-direction: reverse;
+}
+.cloud-4::before { width: 70px; height: 70px; top: -34px; left: 32px; }
+.cloud-4::after { width: 54px; height: 54px; top: -22px; right: 30px; }
+
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(36px); }
+}
+
+.sparkle {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 18px;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+.s1 { top: 14%; left: 34%; animation-delay: 0s; }
+.s2 { top: 28%; left: 14%; font-size: 22px; color: #fff3bf; animation-delay: 1s; }
+.s3 { top: 12%; right: 24%; font-size: 16px; animation-delay: 0.6s; }
+.s4 { top: 44%; right: 14%; font-size: 10px; color: #fff3bf; animation-delay: 1.8s; }
+.s5 { bottom: 26%; left: 18%; font-size: 20px; animation-delay: 2.3s; }
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.45; }
+  50% { transform: scale(1.2) rotate(12deg); opacity: 1; }
+}
+
+/* ---------------- Topbar ---------------- */
+.topbar {
+  position: relative;
+  z-index: 10;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  padding: 7px 18px 7px 9px;
+  box-shadow: 0 4px 0 rgba(34, 50, 77, 0.12);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(34, 50, 77, 0.14);
+}
+
+.bell-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff9db;
+  animation: bellWiggle 4.5s ease-in-out infinite;
+}
+
+@keyframes bellWiggle {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  91% { transform: rotate(-14deg); }
+  94% { transform: rotate(12deg); }
+  97% { transform: rotate(-6deg); }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+}
+
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--dora-blue-dark);
+  letter-spacing: 0.01em;
+}
+
+.brand-text small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pill-btn, .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(34, 50, 77, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.pill-btn {
+  padding: 8px 15px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.pill-btn:hover, .icon-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.badge-count {
+  background: var(--dora-red);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+}
+
+/* ---------------- Main Stage ---------------- */
+.main-stage {
+  position: relative;
+  z-index: 5;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px 48px;
+}
+
+/* ---------------- Hero Stage: Doraemon + Pop-Up ---------------- */
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(270px, 370px) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+.character-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.doraemon-wrapper {
+  position: relative;
+  width: 310px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.doraemon-wrapper:focus-visible .doraemon-mount {
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 12px var(--bell-gold));
+}
+
+.doraemon-mount {
+  width: 100%;
+  max-width: 295px;
+  filter: drop-shadow(0 16px 24px rgba(0, 92, 160, 0.22));
+  animation: doraFloat 3.6s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+  z-index: 2;
+}
+
+.doraemon-wrapper:hover .doraemon-mount {
+  transform: scale(1.03);
+}
+
+.doraemon-wrapper.bouncing .doraemon-mount {
+  animation: doraJump 0.55s cubic-bezier(0.28, 1.4, 0.4, 1);
+}
+
+@keyframes doraFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes doraJump {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-20px) scale(1.05, 0.96); }
+  65% { transform: translateY(2px) scale(0.98, 1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Blink & eye states in SVG */
+.dora-blink {
+  transform-origin: center;
+  animation: eyeBlink 4.8s infinite;
+}
+@keyframes eyeBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+.dora-wave {
+  transform-origin: 65px 195px;
+  animation: waveArm 2.8s ease-in-out infinite;
+}
+@keyframes waveArm {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-12deg); }
+}
+
+.character-shadow {
+  width: 170px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 96, 156, 0.24) 0%, transparent 72%);
+  animation: shadowPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(0.88); opacity: 0.65; }
+}
+
+.tap-hint {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--dora-blue-dark);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.mood-pill {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.mood-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(18, 184, 134, 0.2);
+}
+
+.mood-pill.thinking .mood-dot {
+  background: var(--bell-gold-dark);
+  box-shadow: 0 0 0 4px rgba(255, 212, 59, 0.35);
+  animation: pulseDot 0.9s infinite;
+}
+
+.mood-pill.excited .mood-dot {
+  background: var(--dora-red);
+  box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2);
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+}
+
+/* 4D Pocket Burst */
+.pocket-burst {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.pocket-burst span {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bell-gold);
+  opacity: 0;
+}
+
+.pocket-burst.active span {
+  animation: burstOut 0.85s ease-out forwards;
+}
+
+.pocket-burst span:nth-child(1) { background: #ffd43b; --tx: -75px; --ty: -50px; }
+.pocket-burst span:nth-child(2) { background: #ff6b6b; --tx: 78px; --ty: -46px; }
+.pocket-burst span:nth-child(3) { background: #4dabf7; --tx: -88px; --ty: 18px; }
+.pocket-burst span:nth-child(4) { background: #51cf66; --tx: 86px; --ty: 24px; }
+.pocket-burst span:nth-child(5) { background: #fff3bf; --tx: -28px; --ty: -82px; }
+.pocket-burst span:nth-child(6) { background: #e599f7; --tx: 34px; --ty: -80px; }
+
+@keyframes burstOut {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.1); opacity: 0; }
+}
+
+/* ---------------- Pop-Up Speech Card ---------------- */
+.speech-popup {
+  position: relative;
+  background: var(--card);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius-xl);
+  padding: 26px 28px 24px;
+  box-shadow: 0 12px 0 rgba(0, 114, 184, 0.14), var(--shadow-lg);
+  animation: popIn 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.speech-tail {
+  position: absolute;
+  left: -20px;
+  top: 168px;
+  width: 0;
+  height: 0;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-right: 20px solid var(--outline);
+}
+
+.speech-tail::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: -12px;
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-right: 17px solid var(--card);
+}
+
+.popup-header {
+  margin-bottom: 16px;
+}
+
+.popup-tag {
+  display: inline-block;
+  background: var(--dora-blue-soft);
+  color: var(--dora-blue-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.popup-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.16;
+  margin: 0 0 8px;
+  color: var(--outline);
+}
+
+.user-name {
+  color: var(--dora-blue);
+  background: linear-gradient(transparent 62%, #fff3bf 62%);
+  padding: 0 2px;
+  border-radius: 5px;
+}
+
+.popup-sub {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* Problem Form */
+.problem-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.textarea-shell {
+  background: #f8fcff;
+  border: 2.5px solid #b8d8f0;
+  border-radius: var(--radius-md);
+  padding: 12px 14px 8px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.textarea-shell:focus-within {
+  background: #ffffff;
+  border-color: var(--dora-blue);
+  box-shadow: 0 0 0 4px rgba(0, 150, 230, 0.16);
+}
+
+.textarea-shell textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: vertical;
+  min-height: 86px;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.textarea-shell textarea::placeholder {
+  color: #8ba1bc;
+}
+
+.textarea-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.char-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.clear-link {
+  background: none;
+  border: none;
+  color: var(--dora-red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.clear-link:hover { text-decoration: underline; }
+
+.helper-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.feeling-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.mini-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-right: 2px;
+}
+
+.feel-chip {
+  background: #f2f8fc;
+  border: 2px solid #d7e8f6;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.feel-chip:hover {
+  border-color: var(--dora-blue);
+  color: var(--dora-blue-dark);
+}
+
+.feel-chip.active {
+  background: var(--dora-blue-soft);
+  border-color: var(--dora-blue);
+  color: var(--dora-blue-dark);
+}
+
+.optional-goal {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.optional-goal summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--dora-blue-dark);
+  user-select: none;
+}
+
+.optional-goal input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid #cde2f4;
+  background: #f8fcff;
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.optional-goal input:focus {
+  border-color: var(--dora-blue);
+  background: #fff;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #1ea7f2 0%, var(--dora-blue) 100%);
+  color: #ffffff;
+  border: 2.5px solid var(--outline);
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--outline);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--outline);
+  filter: brightness(1.04);
+}
+
+.primary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--outline);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #fff9db;
+  color: var(--outline);
+  border: 2.5px solid var(--outline);
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--outline);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.secondary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--outline);
+}
+
+.secondary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--outline);
+}
+
+.quick-prompts {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed #e1eef8;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.prompt-chip {
+  background: #ffffff;
+  border: 2px solid #d7e7f5;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.prompt-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--dora-blue);
+  background: var(--dora-blue-soft);
+  color: var(--dora-blue-dark);
+}
+
+/* ---------------- Thinking Card ---------------- */
+.thinking-card {
+  max-width: 680px;
+  margin: 28px auto 0;
+  background: var(--card);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.35s ease both;
+}
+
+.pocket-loader {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--dora-blue-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mini-pocket {
+  width: 44px;
+  height: 24px;
+  background: #fff;
+  border: 3px solid var(--outline);
+  border-radius: 0 0 30px 30px;
+  animation: pocketBounce 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes pocketBounce {
+  from { transform: translateY(4px) scale(0.92); }
+  to { transform: translateY(-6px) scale(1.06); }
+}
+
+.thinking-card h2 {
+  font-family: var(--font-display);
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+
+.thinking-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Solution Workspace ---------------- */
+.solution-section {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: popIn 0.45s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.solution-topbar {
+  background: rgba(255, 255, 255, 0.94);
+  border: 2.5px solid var(--outline);
+  border-radius: var(--radius-lg);
+  padding: 16px 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.echo-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.problem-echo p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--outline);
+}
+
+.echo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.echo-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #edf6fc;
+  color: var(--dora-blue-dark);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.solution-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  background: #f4f9fd;
+  border: 2px solid #cfe2f2;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.tool-btn:hover {
+  border-color: var(--dora-blue);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.tool-btn.accent {
+  background: var(--dora-blue);
+  color: #fff;
+  border-color: var(--outline);
+}
+
+.tool-btn.accent:hover {
+  background: var(--dora-blue-dark);
+}
+
+.tool-btn.solved {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+  color: #087f5b;
+}
+
+/* Gadget Reveal Card */
+.gadget-card {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(135deg, #fffdf2 0%, #eaf7ff 100%);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius-xl);
+  padding: 22px 26px;
+  box-shadow: 0 8px 0 rgba(0, 114, 184, 0.14), var(--shadow-md);
+}
+
+.gadget-visual {
+  width: 128px;
+  height: 128px;
+  border-radius: 26px;
+  background: #ffffff;
+  border: 2.5px solid var(--outline);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 -6px 0 #e6f3fc;
+  animation: gadgetPop 0.6s cubic-bezier(0.22, 1.45, 0.36, 1) both;
+}
+
+@keyframes gadgetPop {
+  0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.gadget-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.gadget-badge {
+  background: var(--bell-gold);
+  color: var(--outline);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--outline);
+}
+
+.gadget-category {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--dora-blue-dark);
+}
+
+.gadget-name {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin: 0 0 4px;
+  color: var(--outline);
+}
+
+.gadget-tagline {
+  margin: 0 0 6px;
+  font-weight: 800;
+  color: var(--dora-red);
+  font-size: 0.98rem;
+}
+
+.gadget-why {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+/* Two-column Insights */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: var(--card);
+  border: 2.5px solid var(--outline);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  margin: 0;
+  color: var(--outline);
+}
+
+/* Simplicity Level Switcher */
+.clarity-toggle {
+  display: inline-flex;
+  background: #edf6fc;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1.5px solid #cde2f4;
+}
+
+.clarity-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.clarity-btn.active {
+  background: var(--dora-blue);
+  color: #ffffff;
+}
+
+.easy-text {
+  font-size: 1.03rem;
+  margin: 0 0 14px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.analogy-box, .trap-box, .golden-rule-box {
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  margin-top: 10px;
+}
+
+.analogy-box {
+  background: var(--lavender-soft);
+  border-left: 4px solid var(--lavender);
+}
+
+.trap-box {
+  background: var(--rose-soft);
+  border-left: 4px solid var(--dora-red);
+}
+
+.golden-rule-box {
+  background: #fff9db;
+  border-left: 4px solid var(--bell-gold-dark);
+}
+
+.analogy-label, .trap-label, .golden-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.analogy-label { color: #5f3dc4; }
+.trap-label { color: var(--dora-red-dark); }
+.golden-label { color: #b4690e; }
+
+.analogy-box p, .trap-box p, .golden-rule-box p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+/* Better Outcome Compare */
+.outcome-pill {
+  background: var(--mint-soft);
+  color: #087f5b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.compare-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compare-box {
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+}
+
+.before-box {
+  background: #f8f9fb;
+  border: 2px dashed #cbd5e1;
+}
+
+.after-box {
+  background: var(--mint-soft);
+  border: 2px solid var(--mint);
+}
+
+.compare-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.before-box .compare-label { color: #64748b; }
+.after-box .compare-label { color: #087f5b; }
+
+.compare-box p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.compare-arrow {
+  text-align: center;
+  font-weight: 900;
+  color: var(--mint);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Steps List */
+.steps-head {
+  align-items: flex-start;
+}
+
+.steps-sub {
+  margin: 3px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.progress-wrap {
+  min-width: 190px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #e5f1fa;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid #cde2f4;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--dora-blue), var(--mint));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #f8fcff;
+  border: 2px solid #d9eaf7;
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  transition: all 0.16s ease;
+  cursor: pointer;
+}
+
+.step-item:hover {
+  border-color: var(--dora-blue);
+}
+
+.step-item.done {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+}
+
+.step-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid var(--dora-blue);
+  background: #fff;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.16s ease;
+}
+
+.step-item.done .step-check {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.step-content strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--outline);
+}
+
+.step-item.done .step-content strong {
+  text-decoration: line-through;
+  color: #087f5b;
+}
+
+.step-content p {
+  margin: 3px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.step-time {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: #ffffff;
+  color: var(--dora-blue-dark);
+  border: 1.5px solid #cde2f4;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* 2-Minute Starter Timer */
+.starter-timer {
+  margin-top: 16px;
+  background: linear-gradient(135deg, #fff9db 0%, #fff3bf 100%);
+  border: 2px solid #f5c946;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.timer-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #a66300;
+}
+
+.timer-left p {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--outline);
+}
+
+.timer-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.timer-display {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--outline);
+  min-width: 74px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  padding: 3px 10px;
+}
+
+.timer-btn {
+  border: 2px solid var(--outline);
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.timer-btn.primary {
+  background: var(--dora-red);
+  color: #fff;
+}
+
+/* Follow-ups */
+.followup-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.follow-chip {
+  background: #f3f9fe;
+  border: 2px solid #cde2f4;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.follow-chip:hover {
+  background: var(--dora-blue-soft);
+  border-color: var(--dora-blue);
+  color: var(--dora-blue-dark);
+  transform: translateY(-1px);
+}
+
+.followup-log {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.follow-reply {
+  background: #f7fbff;
+  border: 2px solid #d7e8f6;
+  border-left: 5px solid var(--dora-blue);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  animation: popIn 0.3s ease both;
+}
+
+.follow-reply h4 {
+  font-family: var(--font-display);
+  margin: 0 0 5px;
+  font-size: 1rem;
+  color: var(--dora-blue-dark);
+}
+
+.follow-reply p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* ---------------- Drawers & Modals ---------------- */
+.drawer-backdrop, .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 34, 58, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: flex;
+}
+
+.drawer-backdrop[hidden], .modal-backdrop[hidden] {
+  display: none;
+}
+
+.drawer-backdrop {
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: min(460px, 100%);
+  height: 100%;
+  background: #f8fcff;
+  border-left: 3px solid var(--outline);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.16);
+  animation: slideIn 0.25s ease-out both;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0.6; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.drawer-head {
+  padding: 20px 22px;
+  background: #fff;
+  border-bottom: 2px solid #d8e8f5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-head h2 {
+  font-family: var(--font-display);
+  margin: 0 0 3px;
+  font-size: 1.32rem;
+}
+
+.drawer-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.drawer-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-foot {
+  padding: 14px 20px;
+  background: #fff;
+  border-top: 2px solid #d8e8f5;
+  text-align: center;
+}
+
+.close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #d0e2f2;
+  background: #f5faff;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.close-btn:hover {
+  background: #ffe3e3;
+  border-color: var(--dora-red);
+  color: var(--dora-red);
+}
+
+.gallery-item {
+  background: #fff;
+  border: 2px solid #d7e7f5;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+
+.gallery-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #f1f9ff;
+  border: 2px solid #cde2f4;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gallery-item h4 {
+  font-family: var(--font-display);
+  margin: 0 0 2px;
+  font-size: 1.02rem;
+  color: var(--outline);
+}
+
+.gallery-item small {
+  display: block;
+  font-weight: 800;
+  color: var(--dora-red);
+  font-size: 0.78rem;
+  margin-bottom: 4px;
+}
+
+.gallery-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.history-item {
+  background: #fff;
+  border: 2px solid #d7e7f5;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.history-item:hover {
+  border-color: var(--dora-blue);
+  transform: translateY(-1px);
+}
+
+.history-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.history-gadget {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--dora-blue-dark);
+  background: var(--dora-blue-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.history-status {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #087f5b;
+}
+
+.history-item p {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: var(--outline);
+}
+
+.history-meta {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--ink-muted);
+}
+
+.danger-link {
+  background: none;
+  border: none;
+  color: var(--dora-red);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal-backdrop {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: min(440px, 100%);
+  background: #fff;
+  border: 3px solid var(--outline);
+  border-radius: var(--radius-xl);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.25s ease both;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-head h2 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.modal-desc {
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.name-form input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 2.5px solid #cde2f4;
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.name-form input:focus {
+  border-color: var(--dora-blue);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Toast Notifications */
+.toast-stack {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--outline);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  animation: popIn 0.25s ease both;
+}
+
+/* Footer */
+.app-footer {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 8px 20px 26px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(30, 45, 69, 0.72);
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 900px) {
+  .hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    text-align: left;
+  }
+
+  .character-column,
+  .popup-column,
+  .speech-popup,
+  .problem-form,
+  .helper-row,
+  .feeling-group {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .popup-column,
+  .speech-popup {
+    width: 100%;
+  }
+
+  .doraemon-wrapper {
+    width: 220px;
+  }
+
+  .speech-tail {
+    left: 50%;
+    top: -25px;
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solution-topbar {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .solution-toolbar {
+    width: 100%;
+  }
+
+  .gadget-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .gadget-eyebrow {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .cloud-1 { width: 120px; height: 38px; top: 8%; left: -12px; }
+  .cloud-1::before { width: 52px; height: 52px; top: -26px; left: 18px; }
+  .cloud-1::after { width: 38px; height: 38px; top: -18px; right: 18px; }
+  .cloud-2 { width: 136px; height: 40px; top: 18%; right: -22px; }
+  .cloud-2::before { width: 56px; height: 56px; top: -28px; left: 26px; }
+  .cloud-2::after { width: 42px; height: 42px; top: -20px; right: 20px; }
+  .cloud-3, .cloud-4 { opacity: 0.45; }
+
+  .topbar {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 6px;
+    gap: 8px;
+  }
+
+  .brand {
+    padding: 5px 13px 5px 7px;
+    gap: 8px;
+  }
+
+  .bell-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-text strong {
+    font-size: 0.96rem;
+  }
+
+  .brand-text small {
+    font-size: 0.67rem;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .pill-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .pill-btn span:not(.btn-emoji):not(.badge-count) {
+    display: none;
+  }
+
+  .badge-count {
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.66rem;
+    padding: 0 5px;
+    border: 1.5px solid #fff;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .main-stage {
+    padding: 8px 12px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .hero-stage {
+    gap: 26px;
+    margin-top: 2px;
+  }
+
+  .doraemon-wrapper {
+    width: 182px;
+  }
+
+  .character-shadow {
+    width: 120px;
+    height: 16px;
+  }
+
+  .tap-hint {
+    font-size: 0.72rem;
+    margin-top: 4px;
+    padding: 2px 10px;
+  }
+
+  .mood-pill {
+    margin-top: 7px;
+    padding: 5px 12px;
+    font-size: 0.79rem;
+    max-width: 92%;
+    text-align: center;
+  }
+
+  .speech-popup {
+    padding: 18px 15px 16px;
+    border-radius: 22px;
+    border-width: 2.5px;
+    box-shadow: 0 8px 0 rgba(0, 114, 184, 0.12), var(--shadow-md);
+  }
+
+  .speech-tail {
+    top: -24px;
+  }
+
+  .popup-header {
+    margin-bottom: 12px;
+  }
+
+  .popup-tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+
+  .popup-greeting {
+    font-size: 1.62rem;
+    line-height: 1.18;
+    margin-bottom: 6px;
+  }
+
+  .popup-sub {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .problem-form {
+    gap: 11px;
+  }
+
+  .textarea-shell {
+    padding: 10px 12px 7px;
+  }
+
+  /* Prevent iOS Safari zoom on focus */
+  .textarea-shell textarea,
+  .optional-goal input,
+  .name-form input {
+    font-size: 16px;
+  }
+
+  .textarea-shell textarea {
+    min-height: 82px;
+  }
+
+  .feeling-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .feeling-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feeling-group .mini-label,
+  .feel-chip {
+    flex-shrink: 0;
+  }
+
+  .feel-chip {
+    font-size: 0.8rem;
+    padding: 6px 11px;
+  }
+
+  .form-actions {
+    width: 100%;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .primary-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .secondary-btn {
+    flex: 0 0 auto;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  .quick-prompts {
+    margin-top: 13px;
+    padding-top: 11px;
+  }
+
+  .chip-grid {
+    gap: 7px;
+  }
+
+  .prompt-chip {
+    font-size: 0.79rem;
+    padding: 6px 11px;
+  }
+
+  .thinking-card {
+    margin-top: 18px;
+    padding: 20px 16px;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    border-radius: 22px;
+  }
+
+  .thinking-card h2 {
+    font-size: 1.18rem;
+  }
+
+  .solution-section {
+    margin-top: 18px;
+    gap: 14px;
+  }
+
+  .solution-topbar {
+    padding: 14px 15px;
+    border-radius: 18px;
+  }
+
+  .problem-echo p {
+    font-size: 0.95rem;
+  }
+
+  .solution-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .tool-btn {
+    padding: 8px 6px;
+    font-size: 0.76rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .gadget-card {
+    padding: 18px 15px;
+    border-radius: 22px;
+    gap: 12px;
+  }
+
+  .gadget-visual {
+    width: 98px;
+    height: 98px;
+    border-radius: 22px;
+  }
+
+  .gadget-visual svg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .gadget-name {
+    font-size: 1.42rem;
+  }
+
+  .gadget-tagline {
+    font-size: 0.9rem;
+  }
+
+  .gadget-why {
+    font-size: 0.9rem;
+  }
+
+  .insight-grid {
+    gap: 14px;
+  }
+
+  .info-card {
+    padding: 16px 15px;
+    border-radius: 18px;
+  }
+
+  .card-head {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .card-head h3 {
+    font-size: 1.12rem;
+  }
+
+  .clarity-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .clarity-btn {
+    padding: 6px 6px;
+    font-size: 0.78rem;
+  }
+
+  .easy-text {
+    font-size: 0.96rem;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .step-item {
+    padding: 12px 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .step-content {
+    flex: 1;
+    min-width: calc(100% - 40px);
+  }
+
+  .step-content strong {
+    font-size: 0.94rem;
+  }
+
+  .step-content p {
+    font-size: 0.86rem;
+  }
+
+  .step-time {
+    margin-left: 36px;
+  }
+
+  .starter-timer {
+    padding: 12px 13px;
+    gap: 10px;
+  }
+
+  .timer-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .timer-display {
+    font-size: 1.35rem;
+    min-width: 68px;
+  }
+
+  .timer-btn {
+    flex: 1;
+    padding: 9px 10px;
+    text-align: center;
+  }
+
+  .followup-buttons {
+    gap: 7px;
+  }
+
+  .follow-chip {
+    width: 100%;
+    text-align: left;
+    padding: 9px 13px;
+    font-size: 0.84rem;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    height: 100dvh;
+    border-left: none;
+  }
+
+  .drawer-head {
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+  }
+
+  .drawer-body {
+    padding: 14px;
+  }
+
+  .drawer-foot {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .modal-card {
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+
+  .modal-actions {
+    flex-direction: row;
+  }
+
+  .modal-actions .primary-btn,
+  .modal-actions .secondary-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+  }
+
+  .toast-stack {
+    width: calc(100vw - 24px);
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    align-items: center;
+  }
+
+  .toast {
+    max-width: 100%;
+    text-align: center;
+    font-size: 0.84rem;
+    padding: 9px 14px;
+    border-radius: 16px;
+  }
+
+  .app-footer {
+    font-size: 0.78rem;
+    padding: 6px 14px calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Animated Sky Background -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="sun-glow"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✧</div>
+    <div class="sparkle s3">✦</div>
+    <div class="sparkle s4">●</div>
+    <div class="sparkle s5">✧</div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <button class="brand" id="homeBtn" type="button" aria-label="Back to home">
+      <span class="bell-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <circle cx="16" cy="16" r="13" fill="#ffd43b" stroke="#22304a" stroke-width="2.4"/>
+          <rect x="3" y="13" width="26" height="4" rx="2" fill="#f59f00" stroke="#22304a" stroke-width="1.8"/>
+          <circle cx="16" cy="21" r="2.8" fill="#22304a"/>
+          <line x1="16" y1="23.8" x2="16" y2="28.5" stroke="#22304a" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="11.5" cy="9.5" rx="3" ry="1.8" transform="rotate(-25 11.5 9.5)" fill="#fff3bf" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Doraemon</strong>
+        <small>4D Pocket Helper</small>
+      </span>
+    </button>
+
+    <div class="topbar-actions">
+      <button class="pill-btn" id="gadgetsBtn" type="button" title="Browse 4D Pocket Gadgets">
+        <span class="btn-emoji">🎒</span>
+        <span>Gadgets</span>
+      </button>
+      <button class="pill-btn" id="historyBtn" type="button" title="View Saved Problems">
+        <span class="btn-emoji">📓</span>
+        <span>Notebook</span>
+        <span class="badge-count" id="historyCount" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="nameBtn" type="button" title="Change your name">
+        <span aria-hidden="true">🏷️</span>
+      </button>
+      <button class="icon-btn" id="soundBtn" type="button" title="Toggle sound effects" aria-pressed="true">
+        <span id="soundIcon" aria-hidden="true">🔔</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="main-stage">
+    <!-- Hero Section: Doraemon + Interactive Pop-up -->
+    <section class="hero-stage" id="heroStage">
+      <div class="character-column">
+        <div class="doraemon-wrapper" id="doraemonWrapper" role="button" tabindex="0" aria-label="Click Doraemon for a friendly tip">
+          <div class="pocket-burst" id="pocketBurst" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div id="doraemonMount" class="doraemon-mount"></div>
+          <div class="character-shadow" aria-hidden="true"></div>
+          <span class="tap-hint" id="tapHint">Tap Doraemon or his bell!</span>
+        </div>
+        <div class="mood-pill" id="moodPill">
+          <span class="mood-dot"></span>
+          <span id="moodText">Ready to help you!</span>
+        </div>
+      </div>
+
+      <!-- The Pop-Up Speech Card asking "How may I help you, Nobita?" -->
+      <div class="popup-column">
+        <div class="speech-popup" id="speechPopup" role="dialog" aria-labelledby="popupGreeting">
+          <div class="speech-tail" aria-hidden="true"></div>
+
+          <div class="popup-header">
+            <span class="popup-tag">4D Pocket Assistant</span>
+            <h1 class="popup-greeting" id="popupGreeting">
+              How may I help you, <span class="user-name" id="greetingName">Nobita</span>?
+            </h1>
+            <p class="popup-sub" id="popupSub">
+              Tell me any problem—big or small. I’ll explain it simply, pick a handy trick, and help you get a better outcome.
+            </p>
+          </div>
+
+          <form id="problemForm" class="problem-form" novalidate>
+            <label for="problemInput" class="sr-only">Describe your problem</label>
+            <div class="textarea-shell">
+              <textarea
+                id="problemInput"
+                rows="3"
+                maxlength="1000"
+                placeholder="Example: I have a big exam in 3 days and I don't know where to start. Everything feels confusing..."
+              ></textarea>
+              <div class="textarea-footer">
+                <span class="char-hint" id="charCount">0 / 1000</span>
+                <button type="button" class="clear-link" id="clearInputBtn" hidden>Clear</button>
+              </div>
+            </div>
+
+            <!-- Optional mood & goal row -->
+            <div class="helper-row">
+              <div class="feeling-group" role="group" aria-label="How are you feeling about it?">
+                <span class="mini-label">Feeling:</span>
+                <button type="button" class="feel-chip active" data-feeling="confused">😕 Confused</button>
+                <button type="button" class="feel-chip" data-feeling="overwhelmed">😵 Overwhelmed</button>
+                <button type="button" class="feel-chip" data-feeling="stuck">🧱 Stuck</button>
+                <button type="button" class="feel-chip" data-feeling="stressed">😰 Stressed</button>
+                <button type="button" class="feel-chip" data-feeling="curious">✨ Want Better</button>
+              </div>
+            </div>
+
+            <details class="optional-goal">
+              <summary>+ Add what a better outcome looks like (optional)</summary>
+              <input
+                type="text"
+                id="goalInput"
+                maxlength="220"
+                placeholder="Example: Feel calm, understand the basics, and finish on time"
+              />
+            </details>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn" id="askBtn">
+                <span class="btn-sparkle" aria-hidden="true">✨</span>
+                <span>Ask Doraemon!</span>
+              </button>
+              <button type="button" class="secondary-btn" id="surpriseBtn" title="Try a random example problem">
+                <span>🎲 Example</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick problem starter chips -->
+          <div class="quick-prompts">
+            <span class="mini-label">Try a common problem:</span>
+            <div class="chip-grid" id="quickChips">
+              <button type="button" class="prompt-chip" data-prompt="I can't focus on studying and keep checking my phone every 5 minutes.">📚 Can't focus on study</button>
+              <button type="button" class="prompt-chip" data-prompt="I have too many tasks at work and feel completely overwhelmed about what to do first.">🌀 Too many tasks</button>
+              <button type="button" class="prompt-chip" data-prompt="I'm trying to learn a difficult topic and it feels way too confusing to understand.">🧠 Hard concept</button>
+              <button type="button" class="prompt-chip" data-prompt="I had a misunderstanding with a friend and don't know how to fix it calmly.">💬 Friend conflict</button>
+              <button type="button" class="prompt-chip" data-prompt="I have to make a tough decision between two options and I'm scared of picking the wrong one.">⚖️ Hard decision</button>
+              <button type="button" class="prompt-chip" data-prompt="I keep procrastinating on an important project even though the deadline is coming close.">⏰ Procrastinating</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thinking State Banner -->
+    <section class="thinking-card" id="thinkingCard" hidden aria-live="polite">
+      <div class="pocket-loader" aria-hidden="true">
+        <div class="mini-pocket"></div>
+      </div>
+      <div>
+        <h2 id="thinkingTitle">Searching my 4D Pocket...</h2>
+        <p id="thinkingStep">Reading your problem carefully to find the easiest solution!</p>
+      </div>
+    </section>
+
+    <!-- Solution Workspace -->
+    <section class="solution-section" id="solutionSection" hidden aria-live="polite">
+      <!-- Problem echo + actions bar -->
+      <div class="solution-topbar">
+        <div class="problem-echo">
+          <span class="echo-label">Your Problem</span>
+          <p id="echoProblemText"></p>
+          <div class="echo-tags" id="echoTags"></div>
+        </div>
+        <div class="solution-toolbar">
+          <button type="button" class="tool-btn" id="copyPlanBtn">📋 Copy Plan</button>
+          <button type="button" class="tool-btn" id="markSolvedBtn">🎉 Mark Solved</button>
+          <button type="button" class="tool-btn accent" id="newProblemBtn">＋ Ask Another</button>
+        </div>
+      </div>
+
+      <!-- Gadget Reveal Banner -->
+      <article class="gadget-card" id="gadgetCard">
+        <div class="gadget-visual" id="gadgetVisual" aria-hidden="true"></div>
+        <div class="gadget-info">
+          <div class="gadget-eyebrow">
+            <span class="gadget-badge">4D Pocket Reveal</span>
+            <span class="gadget-category" id="gadgetCategory"></span>
+          </div>
+          <h2 class="gadget-name" id="gadgetName"></h2>
+          <p class="gadget-tagline" id="gadgetTagline"></p>
+          <p class="gadget-why" id="gadgetWhy"></p>
+        </div>
+      </article>
+
+      <!-- Two-Column Insights: Easy Explanation + Better Outcome -->
+      <div class="insight-grid">
+        <!-- Easy & Understandable Panel -->
+        <article class="info-card easy-card">
+          <div class="card-head">
+            <h3>💡 Make It Easy &amp; Clear</h3>
+            <div class="clarity-toggle" role="tablist" aria-label="Explanation simplicity level">
+              <button type="button" class="clarity-btn active" data-level="normal" role="tab" aria-selected="true">Clear</button>
+              <button type="button" class="clarity-btn" data-level="simple" role="tab" aria-selected="false">Simpler</button>
+              <button type="button" class="clarity-btn" data-level="eli5" role="tab" aria-selected="false">Super Easy</button>
+            </div>
+          </div>
+          <p class="easy-text" id="easyExplanation"></p>
+          <div class="analogy-box">
+            <span class="analogy-label">Everyday Analogy</span>
+            <p id="analogyText"></p>
+          </div>
+          <div class="trap-box">
+            <span class="trap-label">⚠️ Trap to Avoid</span>
+            <p id="trapText"></p>
+          </div>
+        </article>
+
+        <!-- Better Outcome Panel -->
+        <article class="info-card outcome-card">
+          <div class="card-head">
+            <h3>🌈 Better Outcome Path</h3>
+            <span class="outcome-pill" id="outcomeGain">Less stress, faster win</span>
+          </div>
+
+          <div class="compare-stack">
+            <div class="compare-box before-box">
+              <span class="compare-label">Without a plan</span>
+              <p id="beforeOutcome"></p>
+            </div>
+            <div class="compare-arrow" aria-hidden="true">↓</div>
+            <div class="compare-box after-box">
+              <span class="compare-label">Your Better Outcome</span>
+              <p id="afterOutcome"></p>
+            </div>
+          </div>
+
+          <div class="golden-rule-box">
+            <span class="golden-label">✨ Doraemon’s Golden Shortcut</span>
+            <p id="goldenShortcut"></p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Step-by-Step Action Plan + Live 2-Minute Starter Timer -->
+      <article class="info-card steps-card">
+        <div class="card-head steps-head">
+          <div>
+            <h3>🪜 Easy Step-by-Step Plan</h3>
+            <p class="steps-sub">Tick off each tiny step as you go. Even completing Step 1 creates momentum!</p>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="progressText">0 of 4 done</span>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="steps-list" id="stepsList"></ul>
+
+        <!-- Built-in 2-Minute Kickoff Timer -->
+        <div class="starter-timer" id="starterTimer">
+          <div class="timer-left">
+            <span class="timer-badge">⏱️ 2-Minute Starter</span>
+            <p id="timerCaption">Too hard to begin? Just work on Step 1 for 2 tiny minutes!</p>
+          </div>
+          <div class="timer-right">
+            <span class="timer-display" id="timerDisplay">02:00</span>
+            <button type="button" class="timer-btn primary" id="timerStartBtn">Start</button>
+            <button type="button" class="timer-btn" id="timerResetBtn">Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Follow-Up Coaching ("Still stuck?") -->
+      <article class="info-card followup-card">
+        <div class="card-head">
+          <h3>💬 Still Need Help? Ask Doraemon</h3>
+          <span class="mini-label">Instant follow-up tweaks</span>
+        </div>
+        <div class="followup-buttons" id="followupButtons">
+          <button type="button" class="follow-chip" data-followup="tiny">🔬 Break Step 1 into tiny steps</button>
+          <button type="button" class="follow-chip" data-followup="tenmin">⚡ I only have 10 minutes</button>
+          <button type="button" class="follow-chip" data-followup="example">📖 Give me a simple example</button>
+          <button type="button" class="follow-chip" data-followup="motivation">💪 I feel unmotivated / scared</button>
+          <button type="button" class="follow-chip" data-followup="checklist">✅ Summarize as a 1-glance note</button>
+        </div>
+        <div class="followup-log" id="followupLog" hidden></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- First-Launch Welcome Pop-Up Overlay (matches "screen contains doraemon with a pop up asking how may i help u nobitha") -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Gadget Gallery Drawer -->
+  <aside class="drawer-backdrop" id="gadgetsDrawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="gadgetsDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="gadgetsDrawerTitle">🎒 4D Pocket Gadget Guide</h2>
+          <p>Each gadget pairs with a real, simple life technique.</p>
+        </div>
+        <button type="button" class="close-btn" data-close="gadgetsDrawer" aria-label="Close Gadgets">✕</button>
+      </div>
+      <div class="drawer-body gadget-gallery" id="gadgetGallery"></div>
+    </div>
+  </aside>
+
+  <!-- History / Notebook Drawer -->
+  <aside class="drawer-backdrop" id="historyDrawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="historyDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="historyDrawerTitle">📓 Pocket Notebook</h2>
+          <p>Your past problems, plans, and progress.</p>
+        </div>
+        <button type="button" class="close-btn" data-close="historyDrawer" aria-label="Close Notebook">✕</button>
+      </div>
+      <div class="drawer-body" id="historyList"></div>
+      <div class="drawer-foot">
+        <button type="button" class="danger-link" id="clearHistoryBtn">Clear all saved entries</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Name Customization Modal -->
+  <aside class="modal-backdrop" id="nameModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+      <div class="modal-head">
+        <h2 id="nameModalTitle">🏷️ What should Doraemon call you?</h2>
+        <button type="button" class="close-btn" data-close="nameModal" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Keep “Nobita” for the classic vibe, or enter your own name—this app is for anyone facing a problem!</p>
+      <form id="nameForm" class="name-form">
+        <input type="text" id="nameInput" maxlength="28" placeholder="Nobita" />
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="resetNameBtn">Use Nobita</button>
+          <button type="submit" class="primary-btn">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="app-footer">
+    <p>Built with care for anyone facing a tricky problem — small steps lead to big outcomes. 💙</p>
+  </footer>
+
+  <script>
+(() => {
+
+/**
+ * Expressive inline SVG Doraemon character + 4D Pocket Gadget icons.
+ * Moods: 'idle' | 'listening' | 'thinking' | 'excited' | 'proud'
+ */
+function renderDoraemonSVG(mood = 'idle') {
+  const isExcited = mood === 'excited' || mood === 'proud';
+  const isThinking = mood === 'thinking';
+  const isListening = mood === 'listening';
+
+  // Eyes based on mood
+  let eyesMarkup = '';
+  if (isExcited) {
+    eyesMarkup = `
+      <path d="M 105 74 Q 116 58 127 74" fill="none" stroke="#1e2d45" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 143 74 Q 154 58 165 74" fill="none" stroke="#1e2d45" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="98" cy="108" rx="9" ry="5" fill="#ff9eb5" opacity="0.55"/>
+      <ellipse cx="172" cy="108" rx="9" ry="5" fill="#ff9eb5" opacity="0.55"/>
+    `;
+  } else if (isThinking) {
+    eyesMarkup = `
+      <g>
+        <ellipse cx="117" cy="70" rx="18" ry="22" fill="#fff" stroke="#1e2d45" stroke-width="3.2"/>
+        <ellipse cx="153" cy="70" rx="18" ry="22" fill="#fff" stroke="#1e2d45" stroke-width="3.2"/>
+        <ellipse cx="122" cy="61" rx="5.5" ry="7.2" fill="#1e2d45"/>
+        <ellipse cx="158" cy="61" rx="5.5" ry="7.2" fill="#1e2d45"/>
+        <circle cx="124" cy="58.5" r="2.2" fill="#fff"/>
+        <circle cx="160" cy="58.5" r="2.2" fill="#fff"/>
+      </g>
+    `;
+  } else {
+    const pupilY = isListening ? 72 : 74;
+    const pupilOffset = isListening ? 3 : 0;
+    eyesMarkup = `
+      <g class="dora-blink">
+        <ellipse cx="117" cy="72" rx="18" ry="22.5" fill="#fff" stroke="#1e2d45" stroke-width="3.2"/>
+        <ellipse cx="153" cy="72" rx="18" ry="22.5" fill="#fff" stroke="#1e2d45" stroke-width="3.2"/>
+        <ellipse cx="${123 + pupilOffset}" cy="${pupilY}" rx="5.2" ry="7" fill="#1e2d45"/>
+        <ellipse cx="${147 + pupilOffset}" cy="${pupilY}" rx="5.2" ry="7" fill="#1e2d45"/>
+        <circle cx="${124.5 + pupilOffset}" cy="${pupilY - 2.5}" r="2.2" fill="#fff"/>
+        <circle cx="${148.5 + pupilOffset}" cy="${pupilY - 2.5}" r="2.2" fill="#fff"/>
+      </g>
+    `;
+  }
+
+  // Mouth based on mood
+  let mouthMarkup = '';
+  if (isExcited) {
+    mouthMarkup = `
+      <line x1="135" y1="103" x2="135" y2="115" stroke="#1e2d45" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 88 112 Q 135 162 182 112 Q 135 123 88 112 Z" fill="#e63946" stroke="#1e2d45" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 109 131 Q 135 147 161 131 Q 147 123 135 130 Q 123 123 109 131 Z" fill="#ff9e80"/>
+    `;
+  } else if (isThinking) {
+    mouthMarkup = `
+      <line x1="135" y1="103" x2="135" y2="122" stroke="#1e2d45" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 112 128 Q 125 120 135 126 Q 146 132 158 124" fill="none" stroke="#1e2d45" stroke-width="3.2" stroke-linecap="round"/>
+    `;
+  } else if (isListening) {
+    mouthMarkup = `
+      <line x1="135" y1="103" x2="135" y2="122" stroke="#1e2d45" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 101 119 Q 135 140 169 119" fill="none" stroke="#1e2d45" stroke-width="3.2" stroke-linecap="round"/>
+    `;
+  } else {
+    mouthMarkup = `
+      <line x1="135" y1="103" x2="135" y2="124" stroke="#1e2d45" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 92 114 Q 135 152 178 114" fill="none" stroke="#1e2d45" stroke-width="3.2" stroke-linecap="round"/>
+    `;
+  }
+
+  // Arms based on mood
+  let leftArmMarkup = '';
+  let rightArmMarkup = '';
+
+  if (isExcited) {
+    leftArmMarkup = `
+      <g>
+        <path d="M 75 186 Q 42 158 42 132" fill="none" stroke="#1e2d45" stroke-width="36" stroke-linecap="round"/>
+        <path d="M 75 186 Q 42 158 42 132" fill="none" stroke="#0096e6" stroke-width="29" stroke-linecap="round"/>
+        <circle cx="42" cy="126" r="19" fill="#ffffff" stroke="#1e2d45" stroke-width="3.2"/>
+      </g>
+    `;
+    rightArmMarkup = `
+      <g>
+        <path d="M 195 186 Q 228 158 228 132" fill="none" stroke="#1e2d45" stroke-width="36" stroke-linecap="round"/>
+        <path d="M 195 186 Q 228 158 228 132" fill="none" stroke="#0096e6" stroke-width="29" stroke-linecap="round"/>
+        <circle cx="228" cy="126" r="19" fill="#ffffff" stroke="#1e2d45" stroke-width="3.2"/>
+      </g>
+    `;
+  } else if (isThinking) {
+    leftArmMarkup = `
+      <g>
+        <path d="M 75 188 Q 52 210 62 232" fill="none" stroke="#1e2d45" stroke-width="35" stroke-linecap="round"/>
+        <path d="M 75 188 Q 52 210 62 232" fill="none" stroke="#0096e6" stroke-width="28" stroke-linecap="round"/>
+        <circle cx="64" cy="236" r="18" fill="#ffffff" stroke="#1e2d45" stroke-width="3.2"/>
+      </g>
+    `;
+    rightArmMarkup = `
+      <g>
+        <path d="M 195 186 Q 222 175 190 156" fill="none" stroke="#1e2d45" stroke-width="35" stroke-linecap="round"/>
+        <path d="M 195 186 Q 222 175 190 156" fill="none" stroke="#0096e6" stroke-width="28" stroke-linecap="round"/>
+        <circle cx="186" cy="153" r="17.5" fill="#ffffff" stroke="#1e2d45" stroke-width="3.2"/>
+      </g>
+    `;
+  } else {
+    // Friendly waving left hand (viewer's left)
+    leftArmMarkup = `
+      <g class="dora-wave">
+        <path d="M 78 188 Q 48 175 40 150" fill="none" stroke="#1e2d45" stroke-width="35" stroke-linecap="round"/>
+        <path d="M 78 188 Q 48 175 40 150" fill="none" stroke="#0096e6" stroke-width="28" stroke-linecap="round"/>
+        <circle cx="38" cy="146" r="18.5" fill="#ffffff" stroke="#1e2d45" stroke-width="3.2"/>
+      </g>
+    `;
+    rightArmMarkup = `
+      <g>
+        <path d="M 192 188 Q 218 212 212 235" fill="none" stroke="#1e2d45" stroke-width="35" stroke-linecap="round"/>
+        <path d="M 192 188 Q 218 212 212 235" fill="none" stroke="#0096e6" stroke-width="28" stroke-linecap="round"/>
+        <circle cx="211" cy="239" r="18" fill="#ffffff" stroke="#1e2d45" stroke-width="3.2"/>
+      </g>
+    `;
+  }
+
+  // Extra mood sparkles / thought bubbles
+  let fxMarkup = '';
+  if (isThinking) {
+    fxMarkup = `
+      <g opacity="0.95">
+        <circle cx="222" cy="52" r="6" fill="#fff" stroke="#1e2d45" stroke-width="2.2"/>
+        <circle cx="238" cy="36" r="9" fill="#fff" stroke="#1e2d45" stroke-width="2.2"/>
+        <text x="234" y="40" font-size="11" font-weight="800" fill="#0096e6">?</text>
+      </g>
+    `;
+  } else if (isExcited) {
+    fxMarkup = `
+      <g>
+        <text x="16" y="88" font-size="22" fill="#ffd43b" stroke="#1e2d45" stroke-width="1">✦</text>
+        <text x="236" y="82" font-size="20" fill="#ffd43b" stroke="#1e2d45" stroke-width="1">✦</text>
+        <text x="218" y="210" font-size="16" fill="#4dabf7">✦</text>
+      </g>
+    `;
+  }
+
+  const headTilt = isListening ? 'rotate(-3.5 135 110)' : '';
+
+  return `
+    <svg viewBox="0 0 270 305" width="100%" role="img" aria-label="Doraemon ready to help you">
+      <defs>
+        <radialGradient id="doraBlueGrad" cx="38%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#2bb8ff"/>
+          <stop offset="65%" stop-color="#0096e6"/>
+          <stop offset="100%" stop-color="#0077b8"/>
+        </radialGradient>
+        <radialGradient id="bellGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff3bf"/>
+          <stop offset="48%" stop-color="#ffd43b"/>
+          <stop offset="100%" stop-color="#e89a00"/>
+        </radialGradient>
+        <radialGradient id="noseGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ff6b78"/>
+          <stop offset="65%" stop-color="#e63946"/>
+          <stop offset="100%" stop-color="#b81f2c"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Feet (behind bottom body curve) -->
+      <ellipse cx="96" cy="276" rx="34" ry="16" fill="#ffffff" stroke="#1e2d45" stroke-width="3.4"/>
+      <ellipse cx="174" cy="276" rx="34" ry="16" fill="#ffffff" stroke="#1e2d45" stroke-width="3.4"/>
+
+      <!-- Arms -->
+      ${leftArmMarkup}
+      ${rightArmMarkup}
+
+      <!-- Torso -->
+      <path d="M 74 166 C 62 204 62 246 76 266 C 88 274 114 277 128 269 L 135 256 L 142 269 C 156 277 182 274 194 266 C 208 246 208 204 196 166 Z"
+            fill="url(#doraBlueGrad)" stroke="#1e2d45" stroke-width="3.4" stroke-linejoin="round"/>
+
+      <!-- White Belly -->
+      <ellipse cx="135" cy="212" rx="49" ry="44" fill="#ffffff" stroke="#1e2d45" stroke-width="3"/>
+
+      <!-- 4D Pocket -->
+      <path d="M 98 208 L 172 208 A 37 33 0 0 1 98 208 Z"
+            fill="${isExcited ? '#fff9db' : '#ffffff'}" stroke="#1e2d45" stroke-width="3" stroke-linejoin="round"/>
+      ${isExcited ? `<path d="M 109 208 Q 135 224 161 208" fill="none" stroke="#ffd43b" stroke-width="3" stroke-linecap="round"/>` : ''}
+
+      <!-- Red Collar -->
+      <rect x="74" y="160" width="122" height="16" rx="8" fill="#e63946" stroke="#1e2d45" stroke-width="3.2"/>
+
+      <!-- Head -->
+      <g transform="${headTilt}">
+        <!-- Outer blue head -->
+        <ellipse cx="135" cy="96" rx="82" ry="74" fill="url(#doraBlueGrad)" stroke="#1e2d45" stroke-width="3.6"/>
+        <!-- Subtle highlight -->
+        <ellipse cx="102" cy="48" rx="22" ry="10" transform="rotate(-18 102 48)" fill="#ffffff" opacity="0.22"/>
+        <!-- White inner face -->
+        <path d="M 67 110 C 67 66 95 56 135 56 C 175 56 203 66 203 110 C 203 145 173 163 135 163 C 97 163 67 145 67 110 Z"
+              fill="#ffffff" stroke="#1e2d45" stroke-width="3"/>
+
+        <!-- Eyes -->
+        ${eyesMarkup}
+
+        <!-- Whiskers -->
+        <g stroke="#1e2d45" stroke-width="2.6" stroke-linecap="round">
+          <line x1="65" y1="98" x2="104" y2="106"/>
+          <line x1="62" y1="114" x2="104" y2="114"/>
+          <line x1="66" y1="130" x2="104" y2="122"/>
+          <line x1="205" y1="98" x2="166" y2="106"/>
+          <line x1="208" y1="114" x2="166" y2="114"/>
+          <line x1="204" y1="130" x2="166" y2="122"/>
+        </g>
+
+        <!-- Nose -->
+        <circle cx="135" cy="93" r="11" fill="url(#noseGrad)" stroke="#1e2d45" stroke-width="3"/>
+        <circle cx="131.5" cy="89.5" r="3.4" fill="#ffffff" opacity="0.88"/>
+
+        <!-- Mouth -->
+        ${mouthMarkup}
+      </g>
+
+      <!-- Golden Bell (on top of collar) -->
+      <g>
+        <circle cx="135" cy="178" r="14.5" fill="url(#bellGrad)" stroke="#1e2d45" stroke-width="3"/>
+        <rect x="121.5" y="173" width="27" height="5" rx="2.5" fill="#f59f00" stroke="#1e2d45" stroke-width="2"/>
+        <circle cx="135" cy="183.5" r="3.2" fill="#1e2d45"/>
+        <line x1="135" y1="186.5" x2="135" y2="192" stroke="#1e2d45" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      ${fxMarkup}
+    </svg>
+  `;
+}
+
+/**
+ * Custom crisp SVG icons for each 4D Pocket Gadget
+ */
+function renderGadgetIcon(id, size = 84) {
+  const icons = {
+    memory_bread: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <rect x="14" y="18" width="52" height="48" rx="11" fill="#f6c177" stroke="#1e2d45" stroke-width="3"/>
+        <path d="M 14 29 Q 10 15 26 14 L 54 14 Q 70 15 66 29" fill="#e09f4c" stroke="#1e2d45" stroke-width="3"/>
+        <rect x="21" y="24" width="38" height="35" rx="6" fill="#fff4d6" stroke="#c98a3b" stroke-width="1.8"/>
+        <text x="40" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#1e2d45">A+B</text>
+        <line x1="27" y1="49" x2="53" y2="49" stroke="#0096e6" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="30" y1="54" x2="50" y2="54" stroke="#e63946" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`,
+    take_copter: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="24" rx="30" ry="6" fill="#ffd43b" stroke="#1e2d45" stroke-width="3"/>
+        <rect x="37" y="24" width="6" height="28" rx="3" fill="#ffd43b" stroke="#1e2d45" stroke-width="2.8"/>
+        <path d="M 24 58 Q 40 44 56 58 Z" fill="#f59f00" stroke="#1e2d45" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="40" cy="24" r="4.5" fill="#e63946" stroke="#1e2d45" stroke-width="2.2"/>
+        <path d="M 16 14 Q 40 8 64 14" fill="none" stroke="#4dabf7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="4 4"/>
+      </svg>`,
+    anywhere_door: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <rect x="18" y="10" width="44" height="60" rx="5" fill="#ff85b3" stroke="#1e2d45" stroke-width="3.2"/>
+        <rect x="24" y="16" width="32" height="50" rx="2" fill="#ffa8c8" stroke="#1e2d45" stroke-width="2.2"/>
+        <rect x="28" y="21" width="24" height="17" rx="2" fill="#fff0f6" stroke="#d6336c" stroke-width="1.5"/>
+        <circle cx="50" cy="46" r="4.5" fill="#ffd43b" stroke="#1e2d45" stroke-width="2.2"/>
+        <line x1="12" y1="70" x2="68" y2="70" stroke="#1e2d45" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>`,
+    small_light: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g transform="rotate(-24 40 40)">
+          <rect x="16" y="31" width="36" height="18" rx="5" fill="#4dabf7" stroke="#1e2d45" stroke-width="3"/>
+          <path d="M 52 28 L 66 20 L 66 60 L 52 52 Z" fill="#ffd43b" stroke="#1e2d45" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="26" y="26" width="12" height="6" rx="2" fill="#e63946" stroke="#1e2d45" stroke-width="2"/>
+          <circle cx="42" cy="40" r="3" fill="#fff"/>
+        </g>
+        <path d="M 65 24 L 74 18 M 69 36 L 77 35 M 66 49 L 75 54" stroke="#f59f00" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+    big_light: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g transform="rotate(-20 40 40)">
+          <rect x="14" y="31" width="36" height="18" rx="5" fill="#ff922b" stroke="#1e2d45" stroke-width="3"/>
+          <path d="M 50 26 L 68 15 L 68 65 L 50 54 Z" fill="#ffe066" stroke="#1e2d45" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="25" y="25" width="12" height="6" rx="2" fill="#12b886" stroke="#1e2d45" stroke-width="2"/>
+        </g>
+        <circle cx="67" cy="18" r="3.5" fill="#ffd43b"/>
+        <circle cx="72" cy="40" r="4" fill="#4dabf7"/>
+      </svg>`,
+    translation_konjac: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <path d="M 16 28 Q 40 16 64 28 L 62 56 Q 40 66 18 56 Z" fill="#b197fc" stroke="#1e2d45" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="40" cy="28" rx="24" ry="8" fill="#d0bfff" stroke="#1e2d45" stroke-width="2.5"/>
+        <text x="40" y="48" text-anchor="middle" font-size="14" font-weight="900" fill="#1e2d45">A → ✨</text>
+        <circle cx="28" cy="26" r="2.2" fill="#fff" opacity="0.8"/>
+      </svg>`,
+    time_furoshiki: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <rect x="14" y="16" width="52" height="48" rx="9" fill="#ff6b6b" stroke="#1e2d45" stroke-width="3"/>
+        <path d="M 14 40 L 66 40 M 40 16 L 40 64" stroke="#4dabf7" stroke-width="5" opacity="0.65"/>
+        <circle cx="40" cy="40" r="15" fill="#fff9db" stroke="#1e2d45" stroke-width="2.8"/>
+        <line x1="40" y1="40" x2="40" y2="30" stroke="#1e2d45" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="40" y1="40" x2="48" y2="43" stroke="#e63946" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+    what_if_booth: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <rect x="20" y="12" width="40" height="58" rx="4" fill="#d0ebff" stroke="#1e2d45" stroke-width="3"/>
+        <rect x="16" y="8" width="48" height="9" rx="3" fill="#0096e6" stroke="#1e2d45" stroke-width="2.8"/>
+        <rect x="27" y="23" width="26" height="24" rx="2" fill="#ffffff" stroke="#1e2d45" stroke-width="2.2"/>
+        <text x="40" y="41" text-anchor="middle" font-size="16" font-weight="900" fill="#e63946">?</text>
+        <path d="M 33 56 Q 40 62 47 56" fill="none" stroke="#1e2d45" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+    copy_robot: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <rect x="18" y="22" width="44" height="40" rx="12" fill="#74c0fc" stroke="#1e2d45" stroke-width="3"/>
+        <line x1="40" y1="10" x2="40" y2="22" stroke="#1e2d45" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="40" cy="10" r="5" fill="#e63946" stroke="#1e2d45" stroke-width="2.4"/>
+        <circle cx="31" cy="40" r="6" fill="#fff" stroke="#1e2d45" stroke-width="2.4"/>
+        <circle cx="49" cy="40" r="6" fill="#fff" stroke="#1e2d45" stroke-width="2.4"/>
+        <circle cx="31" cy="40" r="2.2" fill="#1e2d45"/>
+        <circle cx="49" cy="40" r="2.2" fill="#1e2d45"/>
+        <path d="M 31 52 Q 40 57 49 52" fill="none" stroke="#1e2d45" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`,
+    gulliver_tunnel: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="42" rx="28" ry="22" fill="#63e6be" stroke="#1e2d45" stroke-width="3"/>
+        <ellipse cx="40" cy="42" rx="19" ry="14" fill="#20c997" stroke="#1e2d45" stroke-width="2.5"/>
+        <ellipse cx="40" cy="42" rx="10" ry="7" fill="#fff9db" stroke="#1e2d45" stroke-width="2.4"/>
+        <path d="M 16 20 Q 40 8 64 20" fill="none" stroke="#1e2d45" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+      </svg>`,
+    pass_loop: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="40" rx="26" ry="26" fill="none" stroke="#0096e6" stroke-width="9"/>
+        <ellipse cx="40" cy="40" rx="26" ry="26" fill="none" stroke="#1e2d45" stroke-width="2.8"/>
+        <ellipse cx="40" cy="40" rx="17" ry="17" fill="#e7f5ff" stroke="#1e2d45" stroke-width="2.4"/>
+        <path d="M 28 40 L 52 40 M 45 33 L 52 40 L 45 47" fill="none" stroke="#e63946" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+    dressup_camera: `
+      <svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <rect x="12" y="24" width="56" height="38" rx="9" fill="#ffd43b" stroke="#1e2d45" stroke-width="3"/>
+        <path d="M 26 24 L 31 15 L 49 15 L 54 24 Z" fill="#f59f00" stroke="#1e2d45" stroke-width="2.8" stroke-linejoin="round"/>
+        <circle cx="40" cy="43" r="13" fill="#fff" stroke="#1e2d45" stroke-width="3"/>
+        <circle cx="40" cy="43" r="7" fill="#4dabf7" stroke="#1e2d45" stroke-width="2.2"/>
+        <circle cx="58" cy="33" r="3.2" fill="#e63946"/>
+      </svg>`
+  };
+  return icons[id] || icons.anywhere_door;
+}
+
+
+/**
+ * Lightweight Web Audio API sound effects (zero external audio files).
+ */
+
+class SoundFX {
+  constructor() {
+    this.enabled = true;
+    this.ctx = null;
+  }
+
+  ensure() {
+    if (!this.enabled) return null;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!this.ctx) this.ctx = new AudioCtx();
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  }
+
+  tone(freq, duration = 0.14, type = 'sine', volume = 0.08, delay = 0) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  bell() {
+    this.tone(1046.5, 0.28, 'triangle', 0.09, 0);
+    this.tone(1568, 0.36, 'sine', 0.06, 0.06);
+  }
+
+  pop() {
+    this.tone(520, 0.09, 'sine', 0.07, 0);
+    this.tone(760, 0.1, 'sine', 0.05, 0.04);
+  }
+
+  pocketReveal() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((n, i) => this.tone(n, 0.22, 'triangle', 0.08, i * 0.065));
+  }
+
+  celebrate() {
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+    notes.forEach((n, i) => this.tone(n, 0.26, 'sine', 0.085, i * 0.07));
+  }
+
+  timerDone() {
+    this.tone(880, 0.22, 'triangle', 0.09, 0);
+    this.tone(880, 0.22, 'triangle', 0.09, 0.26);
+    this.tone(1174.6, 0.4, 'triangle', 0.09, 0.52);
+  }
+}
+const soundFX = new SoundFX();
+
+
+/**
+ * Doraemon 4D Pocket Problem-Solving & Simplification Engine
+ * Analyzes any user problem, pairs it with a matching 4D Pocket gadget
+ * (tied to a real-world technique), explains things simply at 3 levels,
+ * maps a Better Outcome, and gives doable micro-steps + follow-ups.
+ */
+const GADGETS = {
+  memory_bread: {
+    id: 'memory_bread',
+    name: 'Memory Bread',
+    tagline: 'Active Recall & Bite-Sized Study',
+    realMethod: 'Read a tiny chunk, close it, and explain it in your own words.',
+    summary: 'Turns heavy studying and exam prep into short, sticky recall bursts instead of painful rereading.'
+  },
+  take_copter: {
+    id: 'take_copter',
+    name: 'Take-Copter',
+    tagline: 'Big-Picture Sky View & Prioritization',
+    realMethod: 'Zoom out to see everything at once, then pick just the top 1–2 items that move the needle.',
+    summary: 'Lifts you above overwhelming task piles so you can spot what truly matters first.'
+  },
+  anywhere_door: {
+    id: 'anywhere_door',
+    name: 'Anywhere Door',
+    tagline: 'Instant Start (The 2-Minute Rule)',
+    realMethod: 'Skip the huge mountain and step through the tiniest possible doorway right now.',
+    summary: 'Breaks procrastination by shrinking the opening move until starting feels effortless.'
+  },
+  small_light: {
+    id: 'small_light',
+    name: 'Small Light',
+    tagline: 'Shrink the Giant Problem',
+    realMethod: 'Break a scary problem into 3–4 tiny, harmless pieces you can solve one by one.',
+    summary: 'Makes giant, intimidating challenges feel small, calm, and completely manageable.'
+  },
+  big_light: {
+    id: 'big_light',
+    name: 'Big Light',
+    tagline: 'Magnify What Works & Your Strengths',
+    realMethod: 'Spot your existing skills, past wins, and hidden clues, then build from them.',
+    summary: 'Boosts confidence and clarity when self-doubt or creative blocks hide your next move.'
+  },
+  translation_konjac: {
+    id: 'translation_konjac',
+    name: 'Translation Konjac',
+    tagline: 'Plain-English Simplifier (ELI5)',
+    realMethod: 'Replace jargon with everyday words and one simple real-life comparison.',
+    summary: 'Translates confusing topics, instructions, or tricky tech ideas into crystal-clear language.'
+  },
+  time_furoshiki: {
+    id: 'time_furoshiki',
+    name: 'Time Furoshiki',
+    tagline: 'Reset & Focused Sprint (Pomodoro)',
+    realMethod: 'Wrap 20–25 minutes for one single job, then reward yourself with a clean 5-minute break.',
+    summary: 'Protects your attention from distractions and resets your rhythm when you feel scattered.'
+  },
+  what_if_booth: {
+    id: 'what_if_booth',
+    name: 'What-If Telephone Booth',
+    tagline: 'Test Outcomes Before You Choose',
+    realMethod: 'Compare best, worst, and most likely outcomes for each option before deciding.',
+    summary: 'Removes fear around tough choices by letting you safely preview each path.'
+  },
+  copy_robot: {
+    id: 'copy_robot',
+    name: 'Copy Robot',
+    tagline: 'Templates, Checklists & Repeatable Systems',
+    realMethod: 'Stop rebuilding from zero—write one simple repeatable checklist or habit cue.',
+    summary: 'Automates routine tasks, budgets, and habits so you save willpower for what matters.'
+  },
+  gulliver_tunnel: {
+    id: 'gulliver_tunnel',
+    name: 'Gulliver Tunnel',
+    tagline: 'Switch Perspective Calmly',
+    realMethod: 'Walk through the other person’s point of view, then speak with curiosity instead of blame.',
+    summary: 'Smooths out conflicts, awkward conversations, and misunderstandings gently.'
+  },
+  pass_loop: {
+    id: 'pass_loop',
+    name: 'Pass Loop',
+    tagline: 'Remove Friction & Isolate the Blocker',
+    realMethod: 'Find the single wall blocking progress and step directly around or through it.',
+    summary: 'Unblocks stuck projects, bugs, and annoying obstacles using simple isolation.'
+  },
+  dressup_camera: {
+    id: 'dressup_camera',
+    name: 'Dress-Up Camera',
+    tagline: 'Try a Fresh Mindset & Calm Role',
+    realMethod: 'Step into a calmer, more curious mindset—ask what advice you’d give a best friend.',
+    summary: 'Helps with anxiety, stress, and emotional overload by resetting how you frame the moment.'
+  }
+};
+const EXAMPLE_PROBLEMS = [
+  "I have a huge exam in 3 days and I still don't understand half the chapters.",
+  "My phone distracts me every 5 minutes and I can't finish my homework or work.",
+  "I have 12 tasks on my plate and feel frozen because everything feels urgent.",
+  "I'm trying to learn a difficult topic and every explanation sounds way too complicated.",
+  "I argued with a close friend and now things feel awkward. I want to make it right.",
+  "I can't decide whether to stay at my safe job or try a new opportunity I'm excited about.",
+  "My code keeps throwing an error I don't understand and I've been stuck for two hours.",
+  "I keep spending too much money by the end of the month and feel stressed about saving."
+];
+
+const FEELING_NOTES = {
+  confused: "It’s totally okay to feel confused—confusion just means your brain is ready for a clearer map.",
+  overwhelmed: "Take one slow breath first. Overwhelm happens when every step shows up at the same door at once.",
+  stuck: "Being stuck doesn’t mean you’re failing—it just means the current angle is too big.",
+  stressed: "When stress turns up the volume, shrinking the next move turns it right back down.",
+  curious: "Love that spirit! Wanting a better, smoother outcome is already half the superpower."
+};
+
+const STOP_WORDS = new Set([
+  'i','me','my','mine','im','ive','am','is','are','was','were','be','been','being',
+  'a','an','the','and','or','but','if','then','than','so','to','of','in','on','at','for','with',
+  'about','from','into','over','after','before','that','this','these','those','it','its',
+  'have','has','had','do','does','did','cant','cannot','dont','doesnt','didnt','wont',
+  'very','really','just','too','also','even','still','much','many','more','most','some',
+  'all','any','get','got','make','made','feel','feeling','felt','keep','kept','trying','try',
+  'want','need','know','think','going','like','way','thing','things','something','anything',
+  'because','when','while','where','what','which','who','how','why','would','could','should',
+  'big','huge','small','little','good','bad','day','days','week','weeks','month','months',
+  'year','years','hour','hours','minute','minutes','right','now','today','tomorrow','tonight',
+  'lot','lots','bit','problem','problems','issue','issues','help','time','times','always','never'
+]);
+
+const CATEGORIES = [
+  {
+    id: 'study',
+    label: 'Studying & Exams',
+    gadget: 'memory_bread',
+    keywords: ['exam', 'test', 'study', 'studying', 'chapter', 'chapters', 'memorize', 'homework', 'assignment', 'revision', 'syllabus', 'grade', 'marks', 'college', 'school', 'class', 'quiz', 'notes'],
+    outcomeGain: 'Learn faster & remember longer',
+    clear: (t, name) => `Right now, ${t} feels giant because you're trying to swallow the whole subject in one bite. Instead of rereading passively, split it into tiny checkpoints and test yourself out loud—that locks ideas into memory in half the time, ${name}.`,
+    simple: (t) => `Don't try to memorize everything at once. Learn one small piece of ${t}, hide your notes, and say it back in your own words. Repeat.`,
+    eli5: () => `Think of it like tasting one slice of pizza at a time instead of shoving the whole box in your mouth. Small bites stick better!`,
+    analogy: 'Memory is like a muscle at the gym: lifting (recalling from memory) builds way more strength than watching someone else lift (rereading notes).',
+    trap: 'Highlighting everything or reading the same page five times feels productive, but your brain silently goes on autopilot.',
+    before: 'Hours of anxious rereading, forgetting key points under pressure, and burning out before the finish line.',
+    after: (goal) => goal || 'Calm, confident recall of the core ideas in less time—knowing exactly what you understand and what still needs one quick review.',
+    golden: 'The 80/20 Study Rule: master the 20% of key concepts that show up in 80% of questions first.',
+    steps: [
+      { title: 'List only the top 3 must-know topics', desc: 'Open the syllabus or past questions and circle the 3 highest-value ideas. Ignore minor details for now.', time: '3 min' },
+      { title: 'Do a 15-minute active recall burst', desc: 'Study one sub-topic, close the book, and write down everything you remember on a blank sheet.', time: '15 min' },
+      { title: 'Check the gaps and explain them simply', desc: 'Look back only at what you missed. Explain that tricky piece out loud as if teaching a younger friend.', time: '5 min' },
+      { title: 'Test yourself with 2–3 quick questions', desc: 'Answer real practice questions or flashcards to lock the pattern in before taking a 5-minute break.', time: '10 min' }
+    ],
+    example: 'Instead of reading Chapter 4 for an hour, read 2 pages → close the book → jot 3 bullet points → check what you missed. You’ll remember 2× more in 12 minutes.'
+  },
+  {
+    id: 'focus',
+    label: 'Focus & Distractions',
+    gadget: 'time_furoshiki',
+    keywords: ['focus', 'concentrate', 'distract', 'distracted', 'distraction', 'phone', 'scroll', 'scrolling', 'social', 'media', 'instagram', 'youtube', 'tiktok', 'attention', 'scatter', 'scattered'],
+    outcomeGain: 'Deep focus without willpower fights',
+    clear: (t, name) => `${name}, fighting distractions with pure willpower drains you fast. Your brain keeps reaching for easy rewards when ${t} feels open-ended. Wrap a single small task inside one short, protected time bubble and hide the tempting triggers out of sight.`,
+    simple: () => `Put your phone in another room, pick ONE task, and work on it for just 20 minutes. After that, enjoy a guilt-free break.`,
+    eli5: () => `Put a tiny fence around your focus for 20 minutes—keep distractions outside the fence until the bell rings!`,
+    analogy: 'Focus is like boiling water: if you lift the lid every 3 minutes to check your phone, it never reaches a boil.',
+    trap: 'Keeping your phone face-down right beside you—even seeing it quietly pulls away your attention.',
+    before: 'Jumping between apps every 5 minutes, feeling busy all day, and ending with the important thing still unfinished.',
+    after: (goal) => goal || 'One calm, uninterrupted sprint that finishes real progress—and leaves your break time actually relaxing.',
+    golden: 'Change your environment first, not your willpower: 10 extra feet from your phone beats 100 promises.',
+    steps: [
+      { title: 'Pick ONE exact finish line', desc: 'Rename the task to something concrete, like “write 150 words” or “finish questions 1–5.”', time: '1 min' },
+      { title: 'Banish the main distraction physically', desc: 'Put your phone in another room or drawer, close extra tabs, and turn on Do Not Disturb.', time: '1 min' },
+      { title: 'Run one 20-minute Time Furoshiki sprint', desc: 'Work only on that single finish line. If a random thought pops up, park it on paper instead of switching.', time: '20 min' },
+      { title: 'Take a real 5-minute reset', desc: 'Stand up, drink water, or stretch—no endless scrolling—so your next sprint starts fresh.', time: '5 min' }
+    ],
+    example: 'Say “I only have to do 20 minutes on the first 3 slides, phone in the kitchen.” Usually once the engine warms up, you’ll glide right through.'
+  },
+  {
+    id: 'overwhelm',
+    label: 'Overwhelm & Time Management',
+    gadget: 'take_copter',
+    keywords: ['overwhelmed', 'overwhelm', 'tasks', 'task', 'busy', 'deadline', 'time', 'schedule', 'backlog', 'everything', 'urgent', 'todo', 'list', 'pile', 'piling', 'manage', 'juggle', 'lot'],
+    outcomeGain: 'Clear priorities & breathing room',
+    clear: (t, name) => `When everything feels equally urgent, your mind freezes because it can’t tell where to land. Fly up with the Take-Copter, ${name}: empty ${t} onto one list, separate what truly matters today from what can wait, and work on only one winning domino.`,
+    simple: () => `Write everything down, pick just the top 1–2 things that matter most today, and park the rest for later.`,
+    eli5: () => `When your backpack is too heavy, take everything out onto the table and only carry the 2 books you need right now.`,
+    analogy: 'You can’t drink from a firehose—you fill one glass at a time.',
+    trap: 'Doing 10 tiny easy chores just to feel productive while the one big stressful task sits there growing heavier.',
+    before: 'Frozen in stress, hopping between half-finished tasks, and feeling behind even after working hard.',
+    after: (goal) => goal || 'A calm, short shortlist with your most important task moving forward today and zero guilt about the parked items.',
+    golden: 'The Rule of 3: If everything is a priority, nothing is. Pick 1 Must-Do, 2 Nice-to-Dos, and park the rest.',
+    steps: [
+      { title: 'Do a 3-minute brain dump', desc: 'Write every single task floating in your head onto paper—get it out of your memory loop.', time: '3 min' },
+      { title: 'Sort into Must Today vs. Later', desc: 'Star the ONE task that causes the biggest relief if finished today. Put the rest on a “Later” list.', time: '2 min' },
+      { title: 'Shrink the #1 task to a first brick', desc: 'Ignore the whole task—just define the first 10-minute action needed to get it moving.', time: '1 min' },
+      { title: 'Protect 25 minutes to knock it down', desc: 'Do only that brick before checking messages or touching secondary tasks.', time: '25 min' }
+    ],
+    example: 'Out of 12 tasks, maybe 2 actually affect tomorrow. Finishing those 2 cuts your stress in half even while 10 wait calmly.'
+  },
+  {
+    id: 'learning',
+    label: 'Understanding Hard Concepts',
+    gadget: 'translation_konjac',
+    keywords: ['understand', 'confusing', 'confused', 'difficult', 'hard', 'complex', 'concept', 'topic', 'learn', 'learning', 'complicated', 'explain', 'jargon', 'sense', 'maths', 'math', 'physics', 'science', 'theory'],
+    outcomeGain: 'Crystal-clear understanding',
+    clear: (t, name) => `Hard topics usually feel scary only because someone explained them using big words too early. With the Translation Konjac, ${name}, we strip ${t} down to: what problem does it solve, what real-life thing is it like, and one tiny worked example.`,
+    simple: () => `Skip the textbook definition for a second. Ask: “What does this actually DO in real life?” Then try one super-tiny example.`,
+    eli5: () => `If you can’t picture it like a toy or a kitchen story yet, the explanation was too fancy—not your brain!`,
+    analogy: 'Learning a hard concept is like learning a board game: playing one slow practice round teaches faster than reading a 20-page rulebook.',
+    trap: 'Feeling “not smart enough” when the real issue is just a missing building block one step earlier.',
+    before: 'Re-reading jargon lines, nodding vaguely, and feeling stuck the moment you try applying it yourself.',
+    after: (goal) => goal || 'A plain-English mental picture that actually clicks—so you can use the concept or explain it easily to someone else.',
+    golden: 'The Feynman Test: write a 2-sentence explanation without jargon. Wherever you stumble is the exact tiny piece to look up.',
+    steps: [
+      { title: 'Ask “What job does this idea do?”', desc: 'Write one simple line answering why people invented or use this concept in real life.', time: '2 min' },
+      { title: 'Find one everyday analogy', desc: 'Compare it to something familiar—traffic, cooking, folders, a water pipe, or a game rule.', time: '3 min' },
+      { title: 'Walk through the smallest example possible', desc: 'Ignore giant advanced cases. Trace one tiny example step by step with simple numbers or words.', time: '8 min' },
+      { title: 'Teach it back in 30 seconds', desc: 'Say it aloud like you’re explaining it to a curious 10-year-old. Fix only the part that felt fuzzy.', time: '2 min' }
+    ],
+    example: 'Instead of memorizing “recursion is a function calling itself,” picture Russian nesting dolls: open one, repeat the exact same move, stop at the tiniest doll.'
+  },
+  {
+    id: 'procrastination',
+    label: 'Procrastination & Starting',
+    gadget: 'anywhere_door',
+    keywords: ['procrastinate', 'procrastinating', 'procrastination', 'lazy', 'delay', 'delaying', 'avoid', 'avoiding', 'start', 'starting', 'put', 'later', 'tomorrow', 'project', 'unmotivated', 'motivation', 'drag'],
+    outcomeGain: 'Effortless momentum from zero',
+    clear: (t, name) => `Here’s a secret, ${name}: procrastination is rarely laziness. It usually happens because ${t} feels too big, vague, or perfectionistic. Don't force yourself to finish it—just step through the Anywhere Door for 2 tiny, ugly minutes.`,
+    simple: () => `Make the start so ridiculously tiny you can't say no: open the file, write one messy sentence, or do just 2 minutes.`,
+    eli5: () => `You don't have to climb the whole staircase right now—just put one slipper on the very first step.`,
+    analogy: 'Starting is like pushing a heavy bicycle: the first two pedal turns take the most effort, then momentum helps carry you.',
+    trap: 'Waiting to “feel motivated” before beginning—action almost always creates motivation, not the other way around.',
+    before: 'Guiltily dodging the task, losing hours to busywork, and panicking right before the deadline.',
+    after: (goal) => goal || 'The hardest barrier broken in minutes, a calm sense of progress, and momentum pulling you forward naturally.',
+    golden: 'Give yourself permission to do a “terrible rough draft” first. You can polish a messy page, but you can’t edit a blank one.',
+    steps: [
+      { title: 'Name the tiniest physical first step', desc: 'Something under 60 seconds: “open document and type the title” or “clear one corner of the desk.”', time: '1 min' },
+      { title: 'Promise yourself just 2 minutes', desc: 'Tell yourself you can stop completely after 2 minutes with zero guilt—this removes the mental wall.', time: '2 min' },
+      { title: 'Aim for messy progress, not perfect', desc: 'Let the first version be rough. Use “[fix later]” placeholders so you never stop flowing.', time: '10 min' },
+      { title: 'Celebrate the start immediately', desc: 'Check off Step 1 and note how much lighter the task feels once it’s in motion.', time: '1 min' }
+    ],
+    example: 'Instead of “finish my report,” start with “open doc and paste 3 rough bullet points.” 9 out of 10 times, you’ll keep going.'
+  },
+  {
+    id: 'relationship',
+    label: 'Relationships & Conflict',
+    gadget: 'gulliver_tunnel',
+    keywords: ['friend', 'friends', 'argued', 'argument', 'fight', 'fighting', 'conflict', 'misunderstanding', 'awkward', 'relationship', 'partner', 'family', 'parents', 'mom', 'dad', 'boss', 'coworker', 'colleague', 'sorry', 'angry', 'upset', 'hurt', 'talk', 'message'],
+    outcomeGain: 'Calmer talks & stronger trust',
+    clear: (t, name) => `When tension rises around ${t}, both people usually feel unheard—not just angry. Walk gently through the Gulliver Tunnel, ${name}: share how you felt without blaming, then stay curious about what they experienced. You and the other person are vs. the problem, not vs. each other.`,
+    simple: () => `Skip winning the argument. Say what you care about using “I feel...” and ask kindly to hear their side too.`,
+    eli5: () => `Two friends looking at the same picture from opposite sides see different things. Trade spots for a minute before talking!`,
+    analogy: 'A tense chat is like a tangled headphone cord: pulling harder tightens the knot, loosening gently untangles it.',
+    trap: 'Sending a fast emotional text or starting with “You always...” which immediately puts the other person in defense mode.',
+    before: 'Silent awkwardness, replaying the argument in your head, or saying something sharp that deepens the hurt.',
+    after: (goal) => goal || 'A calmer, honest conversation where both sides feel respected and things actually move forward.',
+    golden: 'Use the soft opener: “I value you, so I’d really like to clear the air—can we talk when you’re free?”',
+    steps: [
+      { title: 'Pause until emotions cool down', desc: 'If your heart is racing, wait at least 20 minutes or sleep on it before replying.', time: '20 min' },
+      { title: 'Separate facts from assumptions', desc: 'Write one neutral sentence about what happened, and one guess about what they might have felt.', time: '3 min' },
+      { title: 'Draft an “I + Care + Question” message', desc: 'Example: “I felt hurt earlier, and I don’t want things awkward. Can I hear how it felt from your side?”', time: '3 min' },
+      { title: 'Listen fully, then agree on one small fix', desc: 'Let them finish without interrupting, repeat what you heard, and pick one better way for next time.', time: '10 min' }
+    ],
+    example: 'Replace “You ignored me!” with “I felt left out earlier and missed talking with you. Everything okay?” — instant shift from fight to teamwork.'
+  },
+  {
+    id: 'decision',
+    label: 'Tough Decisions',
+    gadget: 'what_if_booth',
+    keywords: ['decide', 'decision', 'choose', 'choice', 'option', 'options', 'either', 'whether', 'torn', 'uncertain', 'unsure', 'regret', 'scared', 'offer', 'stay', 'leave', 'quit', 'pick', 'wrong'],
+    outcomeGain: 'Confident, regret-free clarity',
+    clear: (t, name) => `Tough choices freeze us when we hunt for a “100% guaranteed perfect answer.” Step into the What-If Telephone Booth, ${name}: compare Option A vs. Option B on just three things—your real priority, whether the choice is reversible, and a small test you can run before going all-in.`,
+    simple: () => `Write the two options side by side. Ask which one fits your biggest goal, and which mistake would be easier to fix later.`,
+    eli5: () => `Before jumping into the whole pool, dip one toe in to see how the water feels!`,
+    analogy: 'Most decisions aren’t one-way locked doors—they’re steering wheels you can gently adjust as you learn.',
+    trap: 'Overthinking the exact same pros and cons in circles without adding a single new piece of information.',
+    before: 'Endless second-guessing, losing sleep, and letting delay make the choice for you.',
+    after: (goal) => goal || 'A clear, grounded choice you feel proud of—with a smart backup step so you’re protected either way.',
+    golden: 'The 10-10-10 Test: How will I feel about this choice in 10 days, 10 months, and 10 years?',
+    steps: [
+      { title: 'Name your top 2 decision criteria', desc: 'For example: peace of mind, learning/growth, money, or time. Pick what matters MOST right now.', time: '2 min' },
+      { title: 'Run the What-If Check for each option', desc: 'Jot down Best Case, Likely Case, and Worst Case (and how you’d recover if worst happened).', time: '5 min' },
+      { title: 'Check if there is a tiny reversible test', desc: 'Can you try one option for a week, talk to someone who did it, or prototype it safely first?', time: '5 min' },
+      { title: 'Pick a decision deadline & commit', desc: 'Set a clear time to choose (e.g., tomorrow at 6 PM) and give your chosen path a real chance.', time: '2 min' }
+    ],
+    example: 'Ask: “If I had to advise my best friend in this exact spot, which option would I quietly smile and recommend?”'
+  },
+  {
+    id: 'stress',
+    label: 'Stress, Worry & Anxiety',
+    gadget: 'dressup_camera',
+    keywords: ['stress', 'stressed', 'stressful', 'anxious', 'anxiety', 'worry', 'worried', 'panic', 'nervous', 'overthinking', 'overthink', 'scared', 'fear', 'sleep', 'burnout', 'tired', 'exhausted', 'sad', 'down', 'calm', 'breathe'],
+    outcomeGain: 'Calmer mind & lighter shoulders',
+    clear: (t, name) => `First, take one gentle pause, ${name}. When your mind races about ${t}, it tries to solve ten imaginary futures at once. With the Dress-Up Camera mindset, step out of the storm for a moment, calm your body first, and shrink focus back to just what you control today.`,
+    simple: () => `Calm your body before fighting your thoughts. Breathe slowly, write the worry down, and pick ONE gentle thing you can control today.`,
+    eli5: () => `When a snow globe gets shaken up, you can't see clearly until you set it down and let the snowflakes settle.`,
+    analogy: 'Worry is like paying interest on a debt you might never even owe.',
+    trap: 'Trying to force yourself to “just stop worrying” while your shoulders are tight and your brain is running fast.',
+    before: 'Racing thoughts, tense body, drained energy, and spinning in worst-case loops.',
+    after: (goal) => goal || 'A calmer nervous system, clearer thinking, and one manageable step forward—without carrying tomorrow’s weight right now.',
+    golden: 'Control Sort: Draw two circles—inside goes “what I can act on today,” outside goes “everything else.” Give 100% energy inside.',
+    steps: [
+      { title: 'Reset your body in 60 seconds', desc: 'Try 3 slow breaths: inhale 4 sec, hold 4 sec, exhale gently for 6 sec. Drop your shoulders and unclench your jaw.', time: '1 min' },
+      { title: 'Put the noisy thought on paper', desc: 'Write exactly what’s worrying you so your brain stops replaying it on loop.', time: '2 min' },
+      { title: 'Circle ONE controllable action', desc: 'From what you wrote, pick a single kind, practical step you can take today—even resting counts.', time: '2 min' },
+      { title: 'Step away from extra noise', desc: 'Take a short walk, grab water, or talk to someone safe so your mind can finish settling.', time: '5 min' }
+    ],
+    example: 'Instead of thinking “What if everything goes wrong tomorrow?”, ask “What one small prep step helps me feel 10% steadier tonight?”'
+  },
+  {
+    id: 'tech',
+    label: 'Coding & Tech Debugging',
+    gadget: 'pass_loop',
+    keywords: ['code', 'coding', 'bug', 'error', 'programming', 'app', 'website', 'server', 'api', 'script', 'python', 'javascript', 'react', 'css', 'html', 'crash', 'crashing', 'broken', 'debug', 'debugging', 'tech', 'computer', 'laptop', 'fix'],
+    outcomeGain: 'Find & fix bugs 3× faster',
+    clear: (t, name) => `Staring at broken code wears anyone out, ${name}. Slip the Pass Loop around ${t}: stop guessing everything at once, read the exact error clue carefully, and isolate the smallest piece where reality disagrees with what you expected.`,
+    simple: () => `Read the first error message slowly, find the exact line it points to, and test just that tiny piece by itself.`,
+    eli5: () => `When a string of lights goes out, don’t rewire the whole house—check one bulb at a time until it lights up!`,
+    analogy: 'Debugging is detective work: you’re not failing, you’re simply narrowing the suspects from ten down to one.',
+    trap: 'Changing five lines at once and hoping it magically works—that usually creates a brand-new mystery bug.',
+    before: 'Hours of random trial-and-error, frustration rising, and breaking working parts along the way.',
+    after: (goal) => goal || 'Pinpointing the exact root cause cleanly, fixing it in one targeted change, and knowing why it happened.',
+    golden: 'Rubber-Duck Debugging: explain what each line *should* do out loud. You’ll often catch the mismatch in under a minute.',
+    steps: [
+      { title: 'Read the very FIRST error message', desc: 'Copy the core error line and file/line number. Ignore the giant waterfall below it for now.', time: '2 min' },
+      { title: 'State Expected vs. Actual in one sentence', desc: 'Write: “I expected X, but got Y.” Half of tricky bugs reveal themselves right here.', time: '2 min' },
+      { title: 'Split in half & print values', desc: 'Add quick logs or breakpoints right before the line fails to inspect the real data going in.', time: '5 min' },
+      { title: 'Fix one thing & re-test', desc: 'Change a single cause, confirm the fix works, and remove temporary debug prints.', time: '5 min' }
+    ],
+    example: 'Instead of rewriting a whole function, log the input right before the crash—90% of the time a variable is null, undefined, or the wrong type.'
+  },
+  {
+    id: 'money',
+    label: 'Money & Budgeting',
+    gadget: 'copy_robot',
+    keywords: ['money', 'budget', 'budgeting', 'spend', 'spending', 'save', 'saving', 'savings', 'debt', 'bills', 'salary', 'expense', 'expenses', 'broke', 'finance', 'financial', 'cost', 'buy', 'expensive', 'income'],
+    outcomeGain: 'Calm control over your money',
+    clear: (t, name) => `Money feels stressful when it silently leaks out without a clear map. Let the Copy Robot handle the boring repetition, ${name}: see where the last 30 days actually went, pick just one leaky category to trim, and automate a tiny saving first.`,
+    simple: () => `Check your top 3 spending spots, cut back just ONE small leak, and automatically tuck away even a little right when money arrives.`,
+    eli5: () => `Give every coin a little name tag before you spend it—so your future self gets a share too!`,
+    analogy: 'Saving isn’t about starving yourself of joy—it’s fixing a tiny leaky faucet so your bucket fills effortlessly.',
+    trap: 'Setting an extreme “spend zero” budget that breaks in 4 days and makes you want to give up.',
+    before: 'Wondering where all your money vanished at month-end and feeling anxious before checking your balance.',
+    after: (goal) => goal || 'Knowing your real numbers calmly, catching easy leaks without misery, and watching your safety cushion grow automatically.',
+    golden: 'Pay Yourself First: move even a small fixed amount into savings on Day 1 instead of waiting for “whatever is left.”',
+    steps: [
+      { title: 'Check just the last 14 days of spending', desc: 'Group purchases roughly into Needs, Wants, and Subscriptions—no spreadsheet perfection needed.', time: '5 min' },
+      { title: 'Find ONE easy leak to shrink', desc: 'Cancel one unused subscription or trim just one frequent impulse buy (don’t cut everything at once).', time: '3 min' },
+      { title: 'Set a 24-hour pause rule for wants', desc: 'Before buying non-essentials, wait 24 hours. Most urges quietly fade on their own.', time: '1 min' },
+      { title: 'Automate one tiny starter saving', desc: 'Even 5–10% or a small fixed weekly transfer builds the winning habit fast.', time: '3 min' }
+    ],
+    example: 'Cutting just one $15/week forgotten habit quietly frees up $780 a year—without making daily life feel tight.'
+  },
+  {
+    id: 'career',
+    label: 'Work & Career Growth',
+    gadget: 'big_light',
+    keywords: ['job', 'work', 'career', 'resume', 'interview', 'promotion', 'manager', 'salary', 'meeting', 'presentation', 'speech', 'team', 'email', 'office', 'business', 'client', 'burn', 'growth'],
+    outcomeGain: 'Stand out with calm confidence',
+    clear: (t, name) => `Career challenges often feel bigger than they are because the path ahead looks foggy. Shine the Big Light on your real strengths, ${name}: pick one concrete visible win around ${t}, simplify your story around results, and take one proactive step this week.`,
+    simple: () => `Focus on the value you bring, pick one small action that moves your work forward this week, and keep your message clear and short.`,
+    eli5: () => `Show the treasure you already made—not just the dusty tools you used to make it!`,
+    analogy: 'Think of your work like a movie trailer: highlight the best scenes clearly so people immediately see why it matters.',
+    trap: 'Quietly working extra hard while waiting for others to guess your impact—or trying to fix your whole career overnight.',
+    before: 'Feeling invisible, unsure what next step helps most, and spinning on perfectionism.',
+    after: (goal) => goal || 'Clear direction, stronger confidence in what you bring to the table, and steady visible momentum.',
+    golden: 'Keep a weekly “Wins Note”: jot 2 small things you solved every Friday. It becomes instant gold for reviews and interviews.',
+    steps: [
+      { title: 'Write down 3 real wins or skills you already have', desc: 'Include problems you solved, people you helped, or things you learned fast.', time: '3 min' },
+      { title: 'Pick ONE clear next milestone', desc: 'Example: tailor one resume section, rehearse a 2-minute opening, or send one helpful outreach note.', time: '2 min' },
+      { title: 'Ask for specific feedback or help', desc: 'Send a short, clear question to a mentor, peer, or manager—specific asks get faster answers.', time: '5 min' },
+      { title: 'Track one small action this week', desc: 'Book 25 minutes on your calendar so your career grows alongside daily tasks.', time: '2 min' }
+    ],
+    example: 'Instead of “Worked on customer emails,” say “Resolved customer tickets faster and cut follow-up questions by clarifying our FAQ.”'
+  },
+  {
+    id: 'habits',
+    label: 'Health, Energy & Habits',
+    gadget: 'copy_robot',
+    keywords: ['habit', 'habits', 'routine', 'exercise', 'workout', 'gym', 'health', 'healthy', 'diet', 'food', 'eat', 'water', 'walk', 'morning', 'wake', 'consistent', 'consistency', 'quit', 'stop'],
+    outcomeGain: 'Easy routines that actually stick',
+    clear: (t, name) => `Big overnight life makeovers usually crash by Wednesday, ${name}. Let’s make ${t} effortless to repeat: link a tiny 2-minute version to something you already do every day, lower the barrier to zero, and protect consistency before intensity.`,
+    simple: () => `Make the habit tiny enough to never miss. Attach it to something you already do—like right after brushing your teeth or pouring coffee.`,
+    eli5: () => `Don’t try to run a marathon on Day 1—just tie your sneakers and walk to the corner. Showing up wins!`,
+    analogy: 'A habit is like watering a tiny plant: a little cup every day beats pouring a bathtub once a month.',
+    trap: 'The “all-or-nothing” trap: missing one day and deciding the whole week is ruined.',
+    before: 'Bursting with motivation for 3 days, burning out, then starting over from zero every Monday.',
+    after: (goal) => goal || 'A gentle, automatic rhythm that fits real life—so progress keeps stacking up even on busy days.',
+    golden: 'Never Miss Twice: one skipped day is normal life; doing a tiny 2-minute version the next day keeps the streak alive.',
+    steps: [
+      { title: 'Pick a tiny “Minimum Version”', desc: 'For example: 5 push-ups, 1 glass of water, 10 minutes outside, or 1 page read.', time: '1 min' },
+      { title: 'Attach it to an existing daily cue', desc: 'Fill in: “Right after I [current habit], I will do [tiny new habit].”', time: '1 min' },
+      { title: 'Make starting ridiculously easy', desc: 'Lay out shoes, fill the bottle, or keep the book on your pillow the night before.', time: '2 min' },
+      { title: 'Track your checkmarks visibly', desc: 'Seeing even 3 checkmarks in a row sparks natural motivation to keep going.', time: '1 min' }
+    ],
+    example: '“Right after I make morning tea, I’ll stretch for 2 minutes.” No alarm fight, no giant willpower cost.'
+  },
+  {
+    id: 'confidence',
+    label: 'Confidence & Creative Blocks',
+    gadget: 'big_light',
+    keywords: ['confidence', 'confident', 'doubt', 'self', 'shy', 'nervous', 'public', 'speaking', 'creative', 'idea', 'ideas', 'writer', 'block', 'blank', 'perfect', 'perfectionist', 'perfectionism', 'afraid', 'fail', 'failure', 'compare'],
+    outcomeGain: 'Braver action & fresh ideas',
+    clear: (t, name) => `Self-doubt and blank-page blocks shout the loudest when we compare our messy beginning to someone else’s finished highlight reel. With the Big Light, ${name}, zoom in on what makes your voice useful and aim for “playful experiment” instead of “perfect masterpiece.”`,
+    simple: () => `Treat it like a low-stakes experiment, not a final test. Make one rough try, learn what feels good, and tweak from there.`,
+    eli5: () => `Even great artists fill trash cans with silly doodles before painting their favorite picture!`,
+    analogy: 'Confidence doesn’t come before you try—it’s the receipt you get right AFTER taking one small brave step.',
+    trap: 'Waiting until you feel 100% fearless before sharing, speaking, or creating something.',
+    before: 'Hiding your ideas, over-editing before anyone sees it, and feeling frustrated watching others jump ahead.',
+    after: (goal) => goal || 'Steadier self-belief earned through small wins, fresher ideas flowing, and way less inner pressure.',
+    golden: 'Give yourself a “Practice Round” badge: progress always grows faster in experiment mode.',
+    steps: [
+      { title: 'Name one harsh thought & soften it', desc: 'Swap “I’m not good enough” for “I’m still learning, and I can improve one piece today.”', time: '2 min' },
+      { title: 'Lower the stakes with a rough draft', desc: 'Create a deliberately messy 5-minute version just to break the blank-page spell.', time: '5 min' },
+      { title: 'Borrow inspiration, keep your twist', desc: 'Look at 2 examples you admire and pick ONE tiny ingredient to remix in your own style.', time: '5 min' },
+      { title: 'Take one small brave share', desc: 'Show one trusted friend, practice in front of the mirror, or ship version 0.1.', time: '5 min' }
+    ],
+    example: 'Think of a speech as sharing 1 helpful story with friends, not performing a flawless exam on stage.'
+  }
+];
+
+const GENERAL_CATEGORY = {
+  id: 'general',
+  label: 'General Problem Solving',
+  gadget: 'small_light',
+  outcomeGain: 'Simpler path & steady progress',
+  clear: (t, name) => `Even when a problem like ${t} feels messy at first, almost every big issue hides inside 2 or 3 smaller, simpler ones. Let’s aim the Small Light right at it, ${name}: clear away the extra noise, understand the real core, and take the easiest high-impact first step.`,
+  simple: (t) => `Break ${t} down into one clear sentence: what’s actually wrong, what would “better” look like, and what’s one easy step you can test today?`,
+  eli5: () => `Big puzzles look impossible in a messy pile—sort the corner pieces first and the whole picture shows up fast!`,
+  analogy: 'Every hard problem is like a knot: tugging everywhere frustrates you, finding one loose loop opens the whole thing.',
+  trap: 'Trying to solve every possible future step today instead of finding just the next clear move.',
+  before: 'Going in circles over the whole messy problem, feeling drained, and putting off action.',
+  after: (goal) => goal || 'A clear view of what’s actually happening, one simple doable step in motion, and noticeable relief right away.',
+  golden: 'The 1-Question Reset: “If this problem were 10 times easier, what would my very first step look like?”',
+  steps: [
+    { title: 'Write the problem in one calm sentence', desc: 'Strip away extra drama—describe only what is happening right now and what hurts most about it.', time: '2 min' },
+    { title: 'Picture your “Better Outcome”', desc: 'Write one clear win that would make tomorrow feel noticeably lighter or easier.', time: '2 min' },
+    { title: 'Shrink it to 3 tiny options', desc: 'List 3 quick, imperfect ways forward. Circle the one that takes the least effort to test first.', time: '3 min' },
+    { title: 'Take the first 10-minute step & check', desc: 'Act on that one choice today, then see what you learned before deciding step two.', time: '10 min' }
+  ],
+  example: 'Whenever something feels huge, ask a friend (or write it out): “Okay, forget the rest—what’s just Step 1 I can do in 10 minutes?”'
+};
+
+/**
+ * Extract a short, readable topic phrase from the user's input.
+ */
+function extractTopic(rawText) {
+  const cleaned = rawText
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 2 && !STOP_WORDS.has(w) && !/^\d+$/.test(w));
+
+  const unique = [];
+  for (const w of cleaned) {
+    if (!unique.includes(w)) unique.push(w);
+    if (unique.length >= 2) break;
+  }
+
+  if (unique.length === 0) return 'this situation';
+  if (unique.length === 1) return `your ${unique[0]} challenge`;
+  return `your ${unique[0]} & ${unique[1]} challenge`;
+}
+
+/**
+ * Pick the best-matching category using weighted keyword hits.
+ */
+function detectCategory(text) {
+  const lower = text.toLowerCase();
+  const tokens = lower.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/);
+  const tokenSet = new Set(tokens);
+
+  let best = GENERAL_CATEGORY;
+  let bestScore = 0;
+
+  for (const cat of CATEGORIES) {
+    let score = 0;
+    for (const kw of cat.keywords) {
+      if (tokenSet.has(kw)) {
+        score += 3;
+      } else if (kw.length >= 4 && lower.includes(kw)) {
+        score += 2;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = cat;
+    }
+  }
+
+  return best;
+}
+
+/**
+ * Main analyzer: turns a user's problem into a structured Doraemon solution plan.
+ */
+function solveProblem({ text, feeling = 'confused', goal = '', userName = 'Nobita' }) {
+  const cleanText = text.trim();
+  const cleanName = (userName || 'Nobita').trim();
+  const cleanGoal = goal.trim();
+
+  const category = detectCategory(cleanText);
+  const gadget = GADGETS[category.gadget] || GADGETS.small_light;
+  const topic = extractTopic(cleanText);
+  const empathy = FEELING_NOTES[feeling] || FEELING_NOTES.confused;
+
+  const afterOutcome = cleanGoal
+    ? `${cleanGoal} — reached calmly step by step instead of all at once.`
+    : category.after('');
+
+  const customSteps = category.steps.map((s, idx) => ({
+    ...s,
+    id: idx + 1,
+    done: false
+  }));
+
+  // If user gave a custom goal, weave it into step 4 gently
+  if (cleanGoal && customSteps.length >= 4) {
+    customSteps[3] = {
+      ...customSteps[3],
+      desc: `${customSteps[3].desc} Keep your goal in sight: “${cleanGoal}.”`
+    };
+  }
+
+  return {
+    id: `plan_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    createdAt: new Date().toISOString(),
+    problem: cleanText,
+    feeling,
+    goal: cleanGoal,
+    userName: cleanName,
+    topic,
+    categoryId: category.id,
+    categoryLabel: category.label,
+    gadget,
+    gadgetWhy: `${empathy} I picked the ${gadget.name} because: ${gadget.realMethod}`,
+    explanations: {
+      normal: category.clear(topic, cleanName),
+      simple: category.simple(topic, cleanName),
+      eli5: category.eli5(topic, cleanName)
+    },
+    analogy: category.analogy,
+    trap: category.trap,
+    beforeOutcome: category.before,
+    afterOutcome,
+    outcomeGain: category.outcomeGain,
+    goldenShortcut: category.golden,
+    steps: customSteps,
+    example: category.example,
+    solved: false
+  };
+}
+
+/**
+ * Dynamic follow-up coaching replies when the user clicks "Still stuck?" chips.
+ */
+function generateFollowUp(kind, plan) {
+  const firstStep = plan.steps[0]?.title || 'Step 1';
+  const name = plan.userName || 'Nobita';
+
+  switch (kind) {
+    case 'tiny':
+      return {
+        title: `🔬 Super-Tiny Breakdown of “${firstStep}”`,
+        body:
+          `Let’s shrink Step 1 even smaller with the Small Light, ${name}:\n` +
+          `1. Spend 30 seconds just opening what you need (notebook, tab, app, or message).\n` +
+          `2. Write down just ONE rough bullet or note about ${plan.topic}.\n` +
+          `3. Pause, breathe, and check it off! You just broke the hardest seal.`
+      };
+    case 'tenmin':
+      return {
+        title: '⚡ Your 10-Minute Fast-Track Plan',
+        body:
+          `Only have 10 minutes? No problem! Skip perfection and do this:\n` +
+          `• Minute 1–2: Define the single finish line for ${plan.topic}.\n` +
+          `• Minute 3–8: Focus purely on “${firstStep}” (phone away!).\n` +
+          `• Minute 9–10: Write one line saying “Next time, pick up right at ___” so restarting is effortless.`
+      };
+    case 'example':
+      return {
+        title: `📖 Simple Real-Life Example (${plan.gadget.name})`,
+        body: `${plan.example}\n\nNotice how tiny the starting move is? You don’t need the whole journey mapped—just the next clear footprint!`
+      };
+    case 'motivation':
+      return {
+        title: `💪 Hey ${name}, Read This First`,
+        body:
+          `You don’t need to feel brave, super smart, or 100% ready to begin. Even small clumsy progress beats waiting for the “perfect mood.”\n\n` +
+          `Try my 2-Minute Starter timer below right now. If you still want to stop after 2 minutes, you can—no guilt! Most of the time, starting makes the fear shrink right away.`
+      };
+    case 'checklist':
+    default:
+      return {
+        title: '✅ One-Glance Cheat Sheet',
+        body:
+          `Gadget: ${plan.gadget.name} (${plan.gadget.tagline})\n` +
+          `Focus on: ${plan.steps.map((s, i) => `${i + 1}) ${s.title}`).join('  •  ')}\n` +
+          `Better Outcome: ${plan.afterOutcome}\n` +
+          `Golden Shortcut: ${plan.goldenShortcut}`
+      };
+  }
+}
+function formatPlanAsText(plan) {
+  const lines = [
+    `Doraemon 4D Pocket Plan — ${plan.categoryLabel}`,
+    `Problem: ${plan.problem}`,
+    ``,
+    `Gadget: ${plan.gadget.name} (${plan.gadget.tagline})`,
+    `Why it helps: ${plan.gadget.realMethod}`,
+    ``,
+    `Easy Explanation: ${plan.explanations.normal}`,
+    `Everyday Analogy: ${plan.analogy}`,
+    `Trap to Avoid: ${plan.trap}`,
+    ``,
+    `Better Outcome: ${plan.afterOutcome}`,
+    `Golden Shortcut: ${plan.goldenShortcut}`,
+    ``,
+    `Step-by-Step Plan:`,
+    ...plan.steps.map((s, i) => `${s.done ? '[x]' : '[ ]'} ${i + 1}. ${s.title} (${s.time}) — ${s.desc}`)
+  ];
+  return lines.join('\n');
+}
+
+
+
+
+
+const STORAGE_KEY = 'doraemon_helper_history_v1';
+const NAME_KEY = 'doraemon_helper_username_v1';
+const SOUND_KEY = 'doraemon_helper_sound_v1';
+
+const FRIENDLY_TIPS = [
+  'Big problems turn small when you slice them into tiny steps!',
+  'Don’t wait for perfect mood—try just 2 tiny minutes first!',
+  'Confusion is just the doorway right before “Oh, I get it!”',
+  'Tell me your problem plainly—no fancy words needed!',
+  'Even a small step forward beats standing still and worrying!',
+  'Breathe slowly once. A calm brain finds clever shortcuts!'
+];
+
+const FEELING_LABELS = {
+  confused: '😕 Confused',
+  overwhelmed: '😵 Overwhelmed',
+  stuck: '🧱 Stuck',
+  stressed: '😰 Stressed',
+  curious: '✨ Want Better'
+};
+
+// App State
+const state = {
+  userName: 'Nobita',
+  feeling: 'confused',
+  currentPlan: null,
+  clarityLevel: 'normal',
+  history: [],
+  tipIndex: 0,
+  timerSeconds: 120,
+  timerId: null,
+  timerRunning: false,
+  isThinking: false
+};
+
+// DOM Elements
+const els = {
+  doraemonMount: document.getElementById('doraemonMount'),
+  doraemonWrapper: document.getElementById('doraemonWrapper'),
+  pocketBurst: document.getElementById('pocketBurst'),
+  moodPill: document.getElementById('moodPill'),
+  moodText: document.getElementById('moodText'),
+  greetingName: document.getElementById('greetingName'),
+  popupGreeting: document.getElementById('popupGreeting'),
+  problemForm: document.getElementById('problemForm'),
+  problemInput: document.getElementById('problemInput'),
+  goalInput: document.getElementById('goalInput'),
+  charCount: document.getElementById('charCount'),
+  clearInputBtn: document.getElementById('clearInputBtn'),
+  askBtn: document.getElementById('askBtn'),
+  surpriseBtn: document.getElementById('surpriseBtn'),
+  quickChips: document.getElementById('quickChips'),
+  thinkingCard: document.getElementById('thinkingCard'),
+  thinkingTitle: document.getElementById('thinkingTitle'),
+  thinkingStep: document.getElementById('thinkingStep'),
+  solutionSection: document.getElementById('solutionSection'),
+  echoProblemText: document.getElementById('echoProblemText'),
+  echoTags: document.getElementById('echoTags'),
+  copyPlanBtn: document.getElementById('copyPlanBtn'),
+  markSolvedBtn: document.getElementById('markSolvedBtn'),
+  newProblemBtn: document.getElementById('newProblemBtn'),
+  gadgetVisual: document.getElementById('gadgetVisual'),
+  gadgetCategory: document.getElementById('gadgetCategory'),
+  gadgetName: document.getElementById('gadgetName'),
+  gadgetTagline: document.getElementById('gadgetTagline'),
+  gadgetWhy: document.getElementById('gadgetWhy'),
+  easyExplanation: document.getElementById('easyExplanation'),
+  analogyText: document.getElementById('analogyText'),
+  trapText: document.getElementById('trapText'),
+  outcomeGain: document.getElementById('outcomeGain'),
+  beforeOutcome: document.getElementById('beforeOutcome'),
+  afterOutcome: document.getElementById('afterOutcome'),
+  goldenShortcut: document.getElementById('goldenShortcut'),
+  stepsList: document.getElementById('stepsList'),
+  progressText: document.getElementById('progressText'),
+  progressPercent: document.getElementById('progressPercent'),
+  progressFill: document.getElementById('progressFill'),
+  timerDisplay: document.getElementById('timerDisplay'),
+  timerStartBtn: document.getElementById('timerStartBtn'),
+  timerResetBtn: document.getElementById('timerResetBtn'),
+  timerCaption: document.getElementById('timerCaption'),
+  followupButtons: document.getElementById('followupButtons'),
+  followupLog: document.getElementById('followupLog'),
+  gadgetsBtn: document.getElementById('gadgetsBtn'),
+  gadgetsDrawer: document.getElementById('gadgetsDrawer'),
+  gadgetGallery: document.getElementById('gadgetGallery'),
+  historyBtn: document.getElementById('historyBtn'),
+  historyDrawer: document.getElementById('historyDrawer'),
+  historyList: document.getElementById('historyList'),
+  historyCount: document.getElementById('historyCount'),
+  clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+  homeBtn: document.getElementById('homeBtn'),
+  nameBtn: document.getElementById('nameBtn'),
+  nameModal: document.getElementById('nameModal'),
+  nameForm: document.getElementById('nameForm'),
+  nameInput: document.getElementById('nameInput'),
+  resetNameBtn: document.getElementById('resetNameBtn'),
+  soundBtn: document.getElementById('soundBtn'),
+  soundIcon: document.getElementById('soundIcon'),
+  toastStack: document.getElementById('toastStack')
+};
+
+/* ---------------- Helpers ---------------- */
+function setMood(mood, label) {
+  els.doraemonMount.innerHTML = renderDoraemonSVG(mood);
+  els.moodPill.className = `mood-pill ${mood === 'thinking' || mood === 'excited' ? mood : ''}`;
+  if (label) els.moodText.textContent = label;
+}
+
+function triggerPocketBurst() {
+  els.pocketBurst.classList.remove('active');
+  void els.pocketBurst.offsetWidth;
+  els.pocketBurst.classList.add('active');
+}
+
+function bounceDoraemon() {
+  els.doraemonWrapper.classList.remove('bouncing');
+  void els.doraemonWrapper.offsetWidth;
+  els.doraemonWrapper.classList.add('bouncing');
+}
+
+function showToast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  els.toastStack.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    setTimeout(() => el.remove(), 260);
+  }, 2400);
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ---------------- Persistence ---------------- */
+function loadStorage() {
+  try {
+    const savedName = localStorage.getItem(NAME_KEY);
+    if (savedName && savedName.trim()) state.userName = savedName.trim();
+
+    const savedSound = localStorage.getItem(SOUND_KEY);
+    if (savedSound === 'off') {
+      soundFX.enabled = false;
+      els.soundIcon.textContent = '🔕';
+      els.soundBtn.setAttribute('aria-pressed', 'false');
+    }
+
+    const savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(savedHistory)) state.history = savedHistory;
+  } catch {
+    // Ignore storage errors
+  }
+  updateNameUI();
+  updateHistoryBadge();
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history.slice(0, 40)));
+  } catch {
+    // Ignore quota errors
+  }
+  updateHistoryBadge();
+}
+
+function updateNameUI() {
+  els.greetingName.textContent = state.userName;
+  document.title = `Doraemon Helper — How May I Help You, ${state.userName}?`;
+}
+
+function updateHistoryBadge() {
+  const count = state.history.length;
+  els.historyCount.textContent = String(count);
+  els.historyCount.hidden = count === 0;
+}
+
+/* ---------------- Rendering Solution ---------------- */
+function renderPlan(plan, { scroll = true, celebrate = false } = {}) {
+  state.currentPlan = plan;
+  state.clarityLevel = 'normal';
+
+  els.echoProblemText.textContent = plan.problem;
+  els.echoTags.innerHTML = `
+    <span class="echo-tag">${escapeHtml(plan.categoryLabel)}</span>
+    <span class="echo-tag">${escapeHtml(FEELING_LABELS[plan.feeling] || '😕 Confused')}</span>
+    ${plan.goal ? `<span class="echo-tag">🎯 Goal: ${escapeHtml(plan.goal)}</span>` : ''}
+  `;
+
+  els.gadgetVisual.innerHTML = renderGadgetIcon(plan.gadget.id, 88);
+  els.gadgetCategory.textContent = `Best fit for: ${plan.categoryLabel}`;
+  els.gadgetName.textContent = plan.gadget.name;
+  els.gadgetTagline.textContent = plan.gadget.tagline;
+  els.gadgetWhy.textContent = plan.gadgetWhy;
+
+  updateClarityUI();
+  els.analogyText.textContent = plan.analogy;
+  els.trapText.textContent = plan.trap;
+  els.outcomeGain.textContent = plan.outcomeGain;
+  els.beforeOutcome.textContent = plan.beforeOutcome;
+  els.afterOutcome.textContent = plan.afterOutcome;
+  els.goldenShortcut.textContent = plan.goldenShortcut;
+
+  renderSteps();
+
+  // Solved button state
+  if (plan.solved) {
+    els.markSolvedBtn.textContent = '✅ Solved!';
+    els.markSolvedBtn.classList.add('solved');
+  } else {
+    els.markSolvedBtn.textContent = '🎉 Mark Solved';
+    els.markSolvedBtn.classList.remove('solved');
+  }
+
+  // Clear previous follow-ups
+  els.followupLog.innerHTML = '';
+  els.followupLog.hidden = true;
+
+  // Reset 2-minute timer
+  resetTimer();
+
+  els.thinkingCard.hidden = true;
+  els.solutionSection.hidden = false;
+
+  if (celebrate) {
+    setMood('excited', `Ta-da! Try the ${plan.gadget.name}!`);
+    triggerPocketBurst();
+    bounceDoraemon();
+    soundFX.pocketReveal();
+  } else {
+    setMood(plan.solved ? 'proud' : 'excited', plan.solved ? 'You solved this one! 🎉' : `Viewing: ${plan.gadget.name}`);
+  }
+
+  if (scroll) {
+    setTimeout(() => {
+      els.solutionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+}
+
+function updateClarityUI() {
+  if (!state.currentPlan) return;
+  const text = state.currentPlan.explanations[state.clarityLevel] || state.currentPlan.explanations.normal;
+  els.easyExplanation.textContent = text;
+  document.querySelectorAll('.clarity-btn').forEach((btn) => {
+    const active = btn.dataset.level === state.clarityLevel;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+}
+
+function renderSteps() {
+  const plan = state.currentPlan;
+  if (!plan) return;
+
+  els.stepsList.innerHTML = plan.steps
+    .map(
+      (step, idx) => `
+      <li class="step-item ${step.done ? 'done' : ''}" data-index="${idx}" role="checkbox" aria-checked="${step.done}" tabindex="0">
+        <span class="step-check" aria-hidden="true">${step.done ? '✓' : ''}</span>
+        <div class="step-content">
+          <strong>${idx + 1}. ${escapeHtml(step.title)}</strong>
+          <p>${escapeHtml(step.desc)}</p>
+        </div>
+        <span class="step-time">${escapeHtml(step.time)}</span>
+      </li>
+    `
+    )
+    .join('');
+
+  const total = plan.steps.length;
+  const doneCount = plan.steps.filter((s) => s.done).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+  els.progressText.textContent = `${doneCount} of ${total} done`;
+  els.progressPercent.textContent = `${pct}%`;
+  els.progressFill.style.width = `${pct}%`;
+}
+
+function toggleStep(index) {
+  const plan = state.currentPlan;
+  if (!plan || !plan.steps[index]) return;
+
+  plan.steps[index].done = !plan.steps[index].done;
+  soundFX.pop();
+  renderSteps();
+  syncCurrentPlanInHistory();
+
+  const allDone = plan.steps.every((s) => s.done);
+  if (allDone && !plan.solved) {
+    plan.solved = true;
+    els.markSolvedBtn.textContent = '✅ Solved!';
+    els.markSolvedBtn.classList.add('solved');
+    syncCurrentPlanInHistory();
+    triggerPocketBurst();
+    bounceDoraemon();
+    setMood('proud', `Awesome job, ${state.userName}! All steps done! 🎉`);
+    soundFX.celebrate();
+    showToast('🎉 Yay! You finished every single step!');
+  }
+}
+
+function syncCurrentPlanInHistory() {
+  if (!state.currentPlan) return;
+  const idx = state.history.findIndex((p) => p.id === state.currentPlan.id);
+  if (idx !== -1) {
+    state.history[idx] = state.currentPlan;
+    saveHistory();
+  }
+}
+
+/* ---------------- Timer ---------------- */
+function resetTimer() {
+  clearInterval(state.timerId);
+  state.timerId = null;
+  state.timerRunning = false;
+  state.timerSeconds = 120;
+  els.timerDisplay.textContent = formatTime(state.timerSeconds);
+  els.timerStartBtn.textContent = 'Start';
+  els.timerCaption.textContent = 'Too hard to begin? Just work on Step 1 for 2 tiny minutes!';
+}
+
+function toggleTimer() {
+  if (state.timerRunning) {
+    clearInterval(state.timerId);
+    state.timerRunning = false;
+    els.timerStartBtn.textContent = 'Resume';
+    return;
+  }
+
+  if (state.timerSeconds <= 0) state.timerSeconds = 120;
+  state.timerRunning = true;
+  els.timerStartBtn.textContent = 'Pause';
+  els.timerCaption.textContent = 'You’ve got this! Only focus on Step 1 until the bell rings.';
+  soundFX.pop();
+
+  state.timerId = setInterval(() => {
+    state.timerSeconds -= 1;
+    els.timerDisplay.textContent = formatTime(Math.max(0, state.timerSeconds));
+    if (state.timerSeconds <= 0) {
+      clearInterval(state.timerId);
+      state.timerRunning = false;
+      els.timerStartBtn.textContent = 'Start';
+      els.timerCaption.textContent = '🎉 2 minutes done! Notice how much easier it feels now?';
+      soundFX.timerDone();
+      triggerPocketBurst();
+      showToast('🔔 2-minute starter complete! Great momentum!');
+    }
+  }, 1000);
+}
+
+/* ---------------- Drawers ---------------- */
+function renderGadgetGallery() {
+  els.gadgetGallery.innerHTML = Object.values(GADGETS)
+    .map(
+      (g) => `
+      <div class="gallery-item">
+        <div class="gallery-icon">${renderGadgetIcon(g.id, 38)}</div>
+        <div>
+          <h4>${escapeHtml(g.name)}</h4>
+          <small>${escapeHtml(g.tagline)}</small>
+          <p>${escapeHtml(g.summary)}</p>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+function renderHistoryDrawer() {
+  if (state.history.length === 0) {
+    els.historyList.innerHTML = `
+      <div class="empty-state">
+        <p style="font-size:2rem;margin:0 0 8px;">🎒</p>
+        <strong>Your Pocket Notebook is empty</strong>
+        <p style="margin:6px 0 0;font-size:0.9rem;">Ask Doraemon about a problem and your plan will appear here automatically.</p>
+      </div>
+    `;
+    return;
+  }
+
+  els.historyList.innerHTML = state.history
+    .map((item) => {
+      const done = item.steps.filter((s) => s.done).length;
+      const dateStr = new Date(item.createdAt).toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric'
+      });
+      return `
+        <div class="history-item" data-id="${escapeHtml(item.id)}" role="button" tabindex="0">
+          <div class="history-item-top">
+            <span class="history-gadget">${escapeHtml(item.gadget.name)}</span>
+            ${item.solved ? '<span class="history-status">✅ Solved</span>' : ''}
+          </div>
+          <p>${escapeHtml(item.problem.length > 95 ? item.problem.slice(0, 95) + '…' : item.problem)}</p>
+          <div class="history-meta">
+            <span>${escapeHtml(item.categoryLabel)}</span>
+            <span>${done}/${item.steps.length} steps • ${dateStr}</span>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function openOverlay(id) {
+  document.getElementById(id).hidden = false;
+  soundFX.pop();
+}
+
+function closeOverlay(id) {
+  document.getElementById(id).hidden = true;
+}
+
+/* ---------------- Submit Flow ---------------- */
+function handleSubmit(e) {
+  e.preventDefault();
+  if (state.isThinking) return;
+
+  const text = els.problemInput.value.trim();
+  if (text.length < 4) {
+    setMood('listening', `Tell me a little more, ${state.userName}!`);
+    showToast('Please describe your problem in a few words first 🙂');
+    els.problemInput.focus();
+    return;
+  }
+
+  state.isThinking = true;
+  els.askBtn.disabled = true;
+  els.solutionSection.hidden = true;
+  els.thinkingCard.hidden = false;
+  els.thinkingTitle.textContent = 'Searching my 4D Pocket...';
+  els.thinkingStep.textContent = 'Reading your problem to find the simplest path forward!';
+  setMood('thinking', 'Hmm... let me check my 4D Pocket!');
+  soundFX.pop();
+
+  setTimeout(() => {
+    els.thinkingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 50);
+
+  setTimeout(() => {
+    els.thinkingStep.textContent = 'Simplifying the steps and mapping a better outcome...';
+  }, 520);
+
+  setTimeout(() => {
+    const plan = solveProblem({
+      text,
+      feeling: state.feeling,
+      goal: els.goalInput.value.trim(),
+      userName: state.userName
+    });
+
+    state.history.unshift(plan);
+    saveHistory();
+
+    state.isThinking = false;
+    els.askBtn.disabled = false;
+    renderPlan(plan, { scroll: true, celebrate: true });
+  }, 1050);
+}
+
+/* ---------------- Events ---------------- */
+function bindEvents() {
+  // Click Doraemon for friendly bell + tip
+  const tapDora = () => {
+    soundFX.bell();
+    bounceDoraemon();
+    const tip = FRIENDLY_TIPS[state.tipIndex % FRIENDLY_TIPS.length];
+    state.tipIndex += 1;
+    setMood('excited', tip);
+    showToast(`🔔 ${tip}`);
+  };
+  els.doraemonWrapper.addEventListener('click', tapDora);
+  els.doraemonWrapper.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      tapDora();
+    }
+  });
+
+  // Live listening reaction when typing
+  els.problemInput.addEventListener('input', () => {
+    const len = els.problemInput.value.length;
+    els.charCount.textContent = `${len} / 1000`;
+    els.clearInputBtn.hidden = len === 0;
+    if (!state.isThinking) {
+      if (len > 0) {
+        setMood('listening', `I’m listening, ${state.userName}...`);
+      } else {
+        setMood('idle', 'Ready to help you!');
+      }
+    }
+  });
+
+  els.clearInputBtn.addEventListener('click', () => {
+    els.problemInput.value = '';
+    els.charCount.textContent = '0 / 1000';
+    els.clearInputBtn.hidden = true;
+    els.problemInput.focus();
+    setMood('idle', 'Ready to help you!');
+  });
+
+  // Feeling selector chips
+  document.querySelectorAll('.feel-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.feel-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      state.feeling = chip.dataset.feeling;
+      soundFX.pop();
+    });
+  });
+
+  // Quick prompt chips
+  els.quickChips.addEventListener('click', (e) => {
+    const btn = e.target.closest('.prompt-chip');
+    if (!btn) return;
+    els.problemInput.value = btn.dataset.prompt;
+    els.problemInput.dispatchEvent(new Event('input'));
+    els.problemInput.focus();
+    soundFX.pop();
+  });
+
+  // Surprise example button
+  els.surpriseBtn.addEventListener('click', () => {
+    const pick = EXAMPLE_PROBLEMS[Math.floor(Math.random() * EXAMPLE_PROBLEMS.length)];
+    els.problemInput.value = pick;
+    els.problemInput.dispatchEvent(new Event('input'));
+    soundFX.pop();
+    showToast('Loaded an example — press Ask Doraemon!');
+  });
+
+  // Form submit
+  els.problemForm.addEventListener('submit', handleSubmit);
+
+  // Simplicity level toggle
+  document.querySelectorAll('.clarity-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.clarityLevel = btn.dataset.level;
+      updateClarityUI();
+      soundFX.pop();
+    });
+  });
+
+  // Step checklist toggle
+  els.stepsList.addEventListener('click', (e) => {
+    const li = e.target.closest('.step-item');
+    if (!li) return;
+    toggleStep(Number(li.dataset.index));
+  });
+  els.stepsList.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const li = e.target.closest('.step-item');
+    if (!li) return;
+    e.preventDefault();
+    toggleStep(Number(li.dataset.index));
+  });
+
+  // Timer
+  els.timerStartBtn.addEventListener('click', toggleTimer);
+  els.timerResetBtn.addEventListener('click', resetTimer);
+
+  // Follow-up coaching chips
+  els.followupButtons.addEventListener('click', (e) => {
+    const chip = e.target.closest('.follow-chip');
+    if (!chip || !state.currentPlan) return;
+    const reply = generateFollowUp(chip.dataset.followup, state.currentPlan);
+    const card = document.createElement('div');
+    card.className = 'follow-reply';
+    card.innerHTML = `<h4>${escapeHtml(reply.title)}</h4><p>${escapeHtml(reply.body)}</p>`;
+    els.followupLog.hidden = false;
+    els.followupLog.prepend(card);
+    soundFX.pop();
+    bounceDoraemon();
+  });
+
+  // Copy Plan
+  els.copyPlanBtn.addEventListener('click', async () => {
+    if (!state.currentPlan) return;
+    const text = formatPlanAsText(state.currentPlan);
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('📋 Copied your Doraemon plan!');
+    } catch {
+      showToast('Could not copy automatically — select text to copy.');
+    }
+    soundFX.pop();
+  });
+
+  // Mark Solved
+  els.markSolvedBtn.addEventListener('click', () => {
+    if (!state.currentPlan) return;
+    state.currentPlan.solved = !state.currentPlan.solved;
+    if (state.currentPlan.solved) {
+      els.markSolvedBtn.textContent = '✅ Solved!';
+      els.markSolvedBtn.classList.add('solved');
+      triggerPocketBurst();
+      bounceDoraemon();
+      setMood('proud', `Woohoo! So proud of you, ${state.userName}!`);
+      soundFX.celebrate();
+      showToast('🎉 Marked as Solved! Awesome win!');
+    } else {
+      els.markSolvedBtn.textContent = '🎉 Mark Solved';
+      els.markSolvedBtn.classList.remove('solved');
+      setMood('idle', 'Ready to help you!');
+    }
+    syncCurrentPlanInHistory();
+  });
+
+  // Ask Another / Home
+  const focusNew = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => els.problemInput.focus(), 300);
+    setMood('idle', `How else can I help, ${state.userName}?`);
+  };
+  els.newProblemBtn.addEventListener('click', focusNew);
+  els.homeBtn.addEventListener('click', focusNew);
+
+  // Gadgets & Notebook Drawers
+  els.gadgetsBtn.addEventListener('click', () => {
+    renderGadgetGallery();
+    openOverlay('gadgetsDrawer');
+  });
+
+  els.historyBtn.addEventListener('click', () => {
+    renderHistoryDrawer();
+    openOverlay('historyDrawer');
+  });
+
+  els.historyList.addEventListener('click', (e) => {
+    const item = e.target.closest('.history-item');
+    if (!item) return;
+    const plan = state.history.find((h) => h.id === item.dataset.id);
+    if (!plan) return;
+    closeOverlay('historyDrawer');
+    renderPlan(plan, { scroll: true, celebrate: false });
+  });
+
+  els.clearHistoryBtn.addEventListener('click', () => {
+    if (state.history.length === 0) return;
+    state.history = [];
+    saveHistory();
+    renderHistoryDrawer();
+    showToast('Notebook cleared.');
+  });
+
+  // Name Modal
+  els.nameBtn.addEventListener('click', () => {
+    els.nameInput.value = state.userName;
+    openOverlay('nameModal');
+    setTimeout(() => els.nameInput.focus(), 80);
+  });
+
+  els.nameForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const next = els.nameInput.value.trim() || 'Nobita';
+    state.userName = next;
+    try {
+      localStorage.setItem(NAME_KEY, next);
+    } catch {
+      // ignore
+    }
+    updateNameUI();
+    closeOverlay('nameModal');
+    soundFX.bell();
+    bounceDoraemon();
+    showToast(`Hi ${next}! I'm ready to help!`);
+  });
+
+  els.resetNameBtn.addEventListener('click', () => {
+    els.nameInput.value = 'Nobita';
+  });
+
+  // Sound toggle
+  els.soundBtn.addEventListener('click', () => {
+    soundFX.enabled = !soundFX.enabled;
+    els.soundIcon.textContent = soundFX.enabled ? '🔔' : '🔕';
+    els.soundBtn.setAttribute('aria-pressed', String(soundFX.enabled));
+    try {
+      localStorage.setItem(SOUND_KEY, soundFX.enabled ? 'on' : 'off');
+    } catch {
+      // ignore
+    }
+    if (soundFX.enabled) soundFX.bell();
+    showToast(soundFX.enabled ? 'Bell sound ON' : 'Sound muted');
+  });
+
+  // Close buttons & backdrop click
+  document.querySelectorAll('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', () => closeOverlay(btn.dataset.close));
+  });
+
+  document.querySelectorAll('.drawer-backdrop, .modal-backdrop').forEach((bg) => {
+    bg.addEventListener('click', (e) => {
+      if (e.target === bg) bg.hidden = true;
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeOverlay('gadgetsDrawer');
+      closeOverlay('historyDrawer');
+      closeOverlay('nameModal');
+    }
+  });
+}
+
+/* ---------------- Init ---------------- */
+function init() {
+  loadStorage();
+  setMood('idle', 'Ready to help you!');
+  bindEvents();
+}
+
+init();
+
+
+})();
+</script>
+</body>
+</html>
